@@ -58,7 +58,7 @@ export default function App() {
       if (peopleError) throw peopleError;
       setStudents((people || []) as Student[]);
     } catch (e) {
-      setError(e instanceof Error ? 'Não foi possível carregar seu espaço de trabalho. Verifique sua conexão e tente novamente.');
+      setError('Não foi possível carregar seu espaço de trabalho. Verifique sua conexão e tente novamente.');
     } finally { setRefreshing(false); }
   }
 
