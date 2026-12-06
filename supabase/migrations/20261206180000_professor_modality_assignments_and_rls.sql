@@ -78,7 +78,7 @@ drop policy if exists students_professor_read_assigned on public.students;
 create policy students_professor_read_assigned
   on public.students for select
   using (
-    private.is_student_assigned_to_current_professor(organization_id, id, modality)
+    private.is_student_assigned_to_current_professor(organization_id, id)
     or (assigned_professor_id is not null and exists (
       select 1 from public.professor_settings ps
       where ps.id = students.assigned_professor_id
