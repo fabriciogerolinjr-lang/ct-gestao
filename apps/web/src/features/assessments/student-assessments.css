@@ -11,3 +11,17 @@
 
 /* Campo de orientações com espaço confortável para textos completos */
 .ct-guidance{display:flex;flex-direction:column;gap:9px;width:100%;font-size:14px;font-weight:700;color:#304762}.ct-guidance textarea{display:block;width:100%;min-height:210px;padding:15px;border:1px solid #cfdaea;border-radius:13px;background:#fbfdff;color:var(--ink);font:500 16px/1.6 Inter, sans-serif;resize:vertical}.ct-guidance textarea::placeholder{color:#91a0b4;font-weight:400}
+
+/* Seções recolhíveis da avaliação física, no mesmo padrão da agenda */
+.ct-collapsible{padding:0;overflow:hidden}
+.ct-collapsible>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:17px 20px;cursor:pointer;color:var(--navy);font-size:18px;font-weight:800}
+.ct-collapsible>summary::-webkit-details-marker{display:none}
+.ct-collapsible>summary::marker{content:""}
+.ct-collapsible>summary>b{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#eaf2fc;color:#2368b2;font-size:20px;line-height:1}
+.ct-collapsible[open]>summary{border-bottom:1px solid var(--line);background:#f9fbfe}
+.ct-collapsible[open]>summary>b{font-size:0}
+.ct-collapsible[open]>summary>b::before{content:"−";font-size:22px}
+.ct-collapsible__content{padding:18px 20px 20px}
+.ct-collapsible__content>.ct-help:first-child{margin-top:0}
+.ct-collapsible__content>.ct-grid:first-child{margin-top:0}
+@media(max-width:650px){.ct-collapsible>summary{padding:15px 16px;font-size:16px}.ct-collapsible__content{padding:15px 16px 17px}}
