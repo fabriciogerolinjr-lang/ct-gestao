@@ -158,31 +158,27 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
 @media(max-width:420px){.welcome{grid-template-columns:1fr;gap:13px}.welcome-brand{width:100%;min-height:100px}.welcome-brand img{max-height:90px;width:min(100%,210px)}.welcome-copy{grid-column:1}.welcome .role-chip{grid-column:1}.overview-grid{grid-template-columns:1fr}.overview-card{min-height:76px}.overview-card strong{font-size:23px}}
 
 
-/* Marca d'água ampla da identidade CT no painel inicial */
+/* Marca d'água posicionada exclusivamente dentro do banner principal */
 .app-shell:not(.module-shell){position:relative;isolation:isolate}
-.app-shell:not(.module-shell)::before{
+.app-shell:not(.module-shell)>*{position:relative;z-index:1}
+.welcome{position:relative;isolation:isolate;overflow:hidden}
+.welcome::before{
   content:"";
   position:absolute;
   z-index:0;
   pointer-events:none;
-  top:170px;
-  left:0;
-  right:0;
-  bottom:0;
+  inset:0;
   background-image:url("../ct-logo-icone.svg");
   background-repeat:no-repeat;
-  background-position:center 42%;
-  background-size:clamp(320px,58vw,660px) auto;
-  opacity:.075;
-  filter:brightness(0) saturate(100%) invert(17%) sepia(28%) saturate(1430%) hue-rotate(174deg);
+  background-position:center center;
+  background-size:auto 145%;
+  opacity:.13;
+  filter:brightness(0) invert(1);
 }
-.app-shell:not(.module-shell)>*{position:relative;z-index:1}
-.app-shell:not(.module-shell)>.welcome:after{content:none}
-@media(max-width:600px){
-  .app-shell:not(.module-shell)::before{
-    top:155px;
-    background-position:center 32%;
-    background-size:min(88vw,430px) auto;
-    opacity:.065;
-  }
+.welcome-brand,.welcome-copy,.welcome .role-chip{z-index:1}
+@media(max-width:760px){
+  .welcome::before{background-size:auto 135%;background-position:58% center;opacity:.12}
+}
+@media(max-width:420px){
+  .welcome::before{background-size:auto 125%;background-position:center 58%;opacity:.11}
 }
