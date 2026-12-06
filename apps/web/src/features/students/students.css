@@ -24,3 +24,5 @@
 .st-modality-option.is-selected{border:2px solid #2375d8;background:#edf5ff;color:#145ca8;box-shadow:0 0 0 3px #2375d81a}
 .st-modality-option:focus-visible{outline:3px solid #2375d855;outline-offset:2px}
 @media(max-width:480px){.st-modality-options{gap:7px}.st-modality-option{min-height:86px;padding:9px 4px}.st-modality-option b{font-size:12px}}
+
+.st-schedule-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:8px 10px;background:#f4f8fd;border:1px solid #e2eaf4;border-radius:9px}.st-schedule-summary small{font-size:9px;letter-spacing:.06em;font-weight:800;color:#71839a}.st-schedule-summary span{font-size:11px;color:#315477;font-weight:600;line-height:1.4}
