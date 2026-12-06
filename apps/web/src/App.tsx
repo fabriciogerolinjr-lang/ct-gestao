@@ -4,6 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import StudentAssessments from './features/assessments/StudentAssessments';
 import Students from './features/students/Students';
 import Agenda from './features/agenda/Agenda';
+import Team from './features/team/Team';
 import { supabase, supabaseReady } from './lib/supabaseClient';
 
 const OWNER_BOOTSTRAP_EMAIL = 'fabriciogerolinjr@gmail.com';
@@ -17,6 +18,8 @@ export default function App() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [newTeacherPassword, setNewTeacherPassword] = useState('');
+  const [confirmTeacherPassword, setConfirmTeacherPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -24,7 +27,7 @@ export default function App() {
   const [membership, setMembership] = useState<Membership | null>(null);
   const [professorId, setProfessorId] = useState('');
   const [students, setStudents] = useState<Student[]>([]);
-  const [page, setPage] = useState<'home' | 'assessments' | 'students' | 'newStudent' | 'agenda'>('home');
+  const [page, setPage] = useState<'home' | 'assessments' | 'students' | 'newStudent' | 'agenda' | 'team'>('home');
   const [refreshing, setRefreshing] = useState(false);
   const canAssess = ['owner','admin','professor'].includes(membership?.role || '');
 
@@ -103,12 +106,24 @@ export default function App() {
     setBusy(false);
   }
 
+  async function setTeacherPassword(event: FormEvent) {
+    event.preventDefault();
+    if (!supabase || newTeacherPassword.length < 8) { setError('A senha deve ter pelo menos 8 caracteres.'); return; }
+    if (newTeacherPassword !== confirmTeacherPassword) { setError('As senhas não coincidem.'); return; }
+    setBusy(true); setError('');
+    const { error: updateError } = await supabase.auth.updateUser({ password: newTeacherPassword, data: { must_set_password: false } });
+    if (updateError) setError('Não foi possível definir sua senha. Tente novamente.');
+    else { setNewTeacherPassword(''); setConfirmTeacherPassword(''); setNotice('Senha criada. Bem-vindo ao CT Gestão!'); }
+    setBusy(false);
+  }
+
   async function signOut() {
     if (!supabase) return;
     await supabase.auth.signOut(); setMembership(null); setStudents([]); setPage('home');
   }
 
   const orgName = membership?.organizations?.[0]?.name || 'CT Personal e Pilates';
+  const mustSetTeacherPassword = Boolean(session?.user?.user_metadata?.must_set_password);
   const roleName = useMemo(() => ({ owner: 'Proprietário', admin: 'Administrador', manager: 'Gestor', finance: 'Financeiro', reception: 'Recepção', professor: 'Professor', student: 'Aluno' } as Record<string,string>)[membership?.role || ''] || membership?.role || '', [membership?.role]);
 
   if (!supabaseReady) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Configuração necessária</h1><p>O aplicativo está criado, mas faltam as variáveis de conexão. Configure a URL e a chave pública do Supabase no ambiente de publicação.</p></section></main>;
@@ -123,11 +138,15 @@ export default function App() {
     <button type="button" className="text-button" onClick={()=>{setFirstAccess(!firstAccess);setPassword('');setConfirmPassword('');setError('');setNotice('');}} disabled={busy}>{firstAccess ? 'Voltar para entrar' : 'Primeiro acesso do proprietário'}</button>
   </form><p className="security-note">Acesso restrito. O primeiro cadastro está limitado ao e-mail autorizado do proprietário.</p></section></main>;
 
+  if (mustSetTeacherPassword) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Crie sua senha de acesso</h1><p className="muted">Este é seu acesso individual ao CT Gestão. Escolha uma senha pessoal para continuar.</p><form onSubmit={setTeacherPassword}><label>Nova senha<input type="password" autoComplete="new-password" minLength={8} value={newTeacherPassword} onChange={e=>setNewTeacherPassword(e.target.value)} required placeholder="Mínimo de 8 caracteres"/></label><label>Confirme a nova senha<input type="password" autoComplete="new-password" minLength={8} value={confirmTeacherPassword} onChange={e=>setConfirmTeacherPassword(e.target.value)} required placeholder="Digite novamente"/></label>{error&&<div className="alert error">{error}</div>}<button className="primary full" disabled={busy}>{busy?"Salvando…":"Definir minha senha"}</button></form></section></main>;
+
   if (!membership) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Acesso ainda não vinculado</h1><p>Sua conta foi autenticada, mas ainda não possui um vínculo ativo com a organização CT Personal e Pilates. O acesso precisa ser associado ao perfil correto antes de abrir os dados.</p>{error && <div className="alert error">{error}</div>}<button className="secondary full" onClick={()=>void loadWorkspace()} disabled={refreshing}>{refreshing?'Verificando…':'Verificar novamente'}</button><button className="text-button" onClick={signOut}>Sair</button></section></main>;
 
   const moduleHeader = (content: ReactNode) => <main className="app-shell module-shell"><header className="module-topbar"><div className="module-account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header>{content}</main>;
 
   if (page === 'students' || page === 'newStudent') return moduleHeader(<Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} userId={session.user.id} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>);
+
+  if (page === 'team') return moduleHeader(<Team supabase={supabase!} organizationId={membership.organization_id} userId={session.user.id} onBack={()=>setPage('home')}/>);
 
   if (page === 'agenda') return moduleHeader(<Agenda supabase={supabase!} organizationId={membership.organization_id} userId={session.user.id} students={students} onBack={()=>setPage('home')}/>);
 
@@ -136,7 +155,7 @@ export default function App() {
   return <main className="app-shell"><header className="topbar"><Brand compact/><div className="account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header><section className="welcome"><div className="welcome-copy"><p className="eyebrow">PAINEL DE GESTÃO</p><h1>Seu CT. Sua equipe. <span>Em movimento.</span></h1><p>Organização e cuidado em cada etapa da jornada dos alunos.</p></div><div className="role-chip"><span className="role-dot"/> {roleName}</div></section>
     <section className="workspace-card"><div><span className="muted">Organização</span><h2>{orgName}</h2><p className="muted">Área segura conectada ao Supabase</p></div><button className="icon-button" onClick={()=>void loadWorkspace()} disabled={refreshing} aria-label="Atualizar"><span className={refreshing?'spin':''}>↻</span></button></section>
     {error && <div className="alert error">{error}</div>}
-    <section className="home-overview"><div className="overview-heading"><div><p className="eyebrow">VISÃO GERAL</p><h2 className="section-title">Seu CT em números</h2></div><span>Atualizado ao abrir o painel</span></div><div className="overview-grid"><article className="overview-card overview-total"><span className="overview-icon">♙</span><div><strong>{students.length}</strong><small>Alunos cadastrados</small></div></article><article className="overview-card"><span className="overview-icon">◉</span><div><strong>{students.filter(s=>s.modality==="pilates"||s.modality==="ambos").length}</strong><small>Alunos de Pilates</small></div></article><article className="overview-card"><span className="overview-icon">▦</span><div><strong>{students.filter(s=>s.modality==="musculacao"||s.modality==="ambos").length}</strong><small>Alunos de musculação</small></div></article></div></section><div className="modules-heading"><div><p className="eyebrow">ÁREA DE TRABALHO</p><h2 className="section-title">Acesse seus módulos</h2></div><span>CT PERSONAL E PILATES</span></div><div className="module-grid">{canAssess && <button className="module-card" onClick={()=>setPage('assessments')}><span className="module-icon">◉</span><strong>Avaliações físicas</strong><small>Medidas, testes e evolução</small><span className="module-arrow">›</span></button>}{!canAssess && <div className="module-card disabled"><strong>Avaliações físicas</strong><small>Acesso restrito ao professor e à gestão</small></div>}<button className="module-card" onClick={()=>setPage('agenda')}><span className="module-icon">▦</span><strong>Agenda</strong><small>Horários e disponibilidade das aulas</small><span className="module-arrow">›</span></button>{['owner','admin'].includes(membership.role)&&<button className="module-card" onClick={()=>setPage("newStudent")}><span className="module-icon">＋</span><strong>Cadastrar aluno</strong><small>Novo cadastro de aluno</small><span className="module-arrow">›</span></button>}<button className="module-card" onClick={()=>setPage("students")}><span className="module-icon">♙</span><strong>Alunos</strong><small>Lista, avaliações e financeiro</small><span className="module-arrow">›</span></button><div className="module-card disabled"><span className="module-icon">▤</span><strong>Financeiro</strong><small>Em preparação</small></div></div>
+    <section className="home-overview"><div className="overview-heading"><div><p className="eyebrow">VISÃO GERAL</p><h2 className="section-title">Seu CT em números</h2></div><span>Atualizado ao abrir o painel</span></div><div className="overview-grid"><article className="overview-card overview-total"><span className="overview-icon">♙</span><div><strong>{students.length}</strong><small>Alunos cadastrados</small></div></article><article className="overview-card"><span className="overview-icon">◉</span><div><strong>{students.filter(s=>s.modality==="pilates"||s.modality==="ambos").length}</strong><small>Alunos de Pilates</small></div></article><article className="overview-card"><span className="overview-icon">▦</span><div><strong>{students.filter(s=>s.modality==="musculacao"||s.modality==="ambos").length}</strong><small>Alunos de musculação</small></div></article></div></section><div className="modules-heading"><div><p className="eyebrow">ÁREA DE TRABALHO</p><h2 className="section-title">Acesse seus módulos</h2></div><span>CT PERSONAL E PILATES</span></div><div className="module-grid">{canAssess && <button className="module-card" onClick={()=>setPage('assessments')}><span className="module-icon">◉</span><strong>Avaliações físicas</strong><small>Medidas, testes e evolução</small><span className="module-arrow">›</span></button>}{!canAssess && <div className="module-card disabled"><strong>Avaliações físicas</strong><small>Acesso restrito ao professor e à gestão</small></div>}<button className="module-card" onClick={()=>setPage('agenda')}><span className="module-icon">▦</span><strong>Agenda</strong><small>Horários e disponibilidade das aulas</small><span className="module-arrow">›</span></button>{['owner','admin'].includes(membership.role)&&<button className="module-card" onClick={()=>setPage('team')}><span className="module-icon">♧</span><strong>Equipe e professores</strong><small>Acessos e vínculos por modalidade</small><span className="module-arrow">›</span></button>}{['owner','admin'].includes(membership.role)&&<button className="module-card" onClick={()=>setPage("newStudent")}><span className="module-icon">＋</span><strong>Cadastrar aluno</strong><small>Novo cadastro de aluno</small><span className="module-arrow">›</span></button>}<button className="module-card" onClick={()=>setPage("students")}><span className="module-icon">♙</span><strong>Alunos</strong><small>Lista, avaliações e financeiro</small><span className="module-arrow">›</span></button><div className="module-card disabled"><span className="module-icon">▤</span><strong>Financeiro</strong><small>Em preparação</small></div></div>
     <footer className="footer-note"><span className="footer-mark"><img src={`${import.meta.env.BASE_URL}ct-logo-icone.svg`} alt="" /></span><span><b>CT GESTÃO</b><small>PERSONAL E PILATES · FEITO PARA MOVIMENTAR</small></span></footer>
   </main>;
 }
