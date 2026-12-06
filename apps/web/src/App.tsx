@@ -124,7 +124,7 @@ export default function App() {
 
   if (!membership) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Acesso ainda não vinculado</h1><p>Sua conta foi autenticada, mas ainda não possui um vínculo ativo com a organização CT Personal e Pilates. O acesso precisa ser associado ao perfil correto antes de abrir os dados.</p>{error && <div className="alert error">{error}</div>}<button className="secondary full" onClick={()=>void loadWorkspace()} disabled={refreshing}>{refreshing?'Verificando…':'Verificar novamente'}</button><button className="text-button" onClick={signOut}>Sair</button></section></main>;
 
-  if (page === 'students' || page === 'newStudent') return <Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>;
+  if (page === 'students' || page === 'newStudent') return <Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} userId={session.user.id} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>;
 
   if (page === 'assessments') return <StudentAssessments supabase={supabase!} organizationId={membership.organization_id} professorId={professorId} userId={session.user.id} students={['owner','admin'].includes(membership.role) ? students : students.filter(s=>Boolean(s.assigned_professor_id))} onBack={()=>setPage('home')}/>;
 
