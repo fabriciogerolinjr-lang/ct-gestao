@@ -9,7 +9,7 @@ type Charge={id:string;reference_month:string;amount:number;due_date:string;stat
 type Payment={id:string;amount:number;paid_at:string;method:string|null};
 const money=(n:number)=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const date=(s:string)=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR');
-export default function Students({supabase,organizationId,students,canManage,onBack,onRefresh,initialMode='list'}:Props){
+export default function Students({supabase,organizationId,students,canManage,userId,onBack,onRefresh,initialMode='list'}:Props){
  const [mode,setMode]=useState<'list'|'new'|'detail'|'anamnesis'>(initialMode),[selected,setSelected]=useState<Student|null>(null);
  const [q,setQ]=useState(''),[editing,setEditing]=useState<Student|null>(null),[name,setName]=useState(''),[phone,setPhone]=useState(''),[email,setEmail]=useState(''),[birth,setBirth]=useState(''),[notes,setNotes]=useState(''),[status,setStatus]=useState('active'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[ok,setOk]=useState('');
  const [assessments,setAssessments]=useState<Assessment[]>([]),[charges,setCharges]=useState<Charge[]>([]),[payments,setPayments]=useState<Payment[]>([]),[detailLoading,setDetailLoading]=useState(false);
