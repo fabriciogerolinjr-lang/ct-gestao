@@ -26,6 +26,7 @@ export default function App() {
   const [firstAccess, setFirstAccess] = useState(false);
   const [membership, setMembership] = useState<Membership | null>(null);
   const [professorId, setProfessorId] = useState('');
+  const [professorModality, setProfessorModality] = useState<'pilates'|'musculacao'|null>(null);
   const [students, setStudents] = useState<Student[]>([]);
   const [page, setPage] = useState<'home' | 'assessments' | 'students' | 'newStudent' | 'agenda' | 'team'>('home');
   const [refreshing, setRefreshing] = useState(false);
@@ -51,9 +52,10 @@ export default function App() {
       if (!active) { setMembership(null); return; }
       setMembership(active);
       const { data: professor } = await supabase.from('professor_settings')
-        .select('id').eq('organization_id', active.organization_id)
+        .select('id, modality').eq('organization_id', active.organization_id)
         .eq('professor_user_id', session.user.id).maybeSingle();
       setProfessorId(professor?.id || '');
+      setProfessorModality(professor?.modality === 'pilates' || professor?.modality === 'musculacao' ? professor.modality : null);
       const { data: people, error: peopleError } = await supabase.from('students')
         .select('id, full_name, birth_date, modality, assigned_professor_id, phone, email, status, notes')
         .eq('organization_id', active.organization_id)
@@ -148,7 +150,7 @@ export default function App() {
 
   if (page === 'team') return moduleHeader(<Team supabase={supabase!} organizationId={membership.organization_id} userId={session.user.id} onBack={()=>setPage('home')}/>);
 
-  if (page === 'agenda') return moduleHeader(<Agenda supabase={supabase!} organizationId={membership.organization_id} userId={session.user.id} students={students} onBack={()=>setPage('home')}/>);
+  if (page === 'agenda') return moduleHeader(<Agenda supabase={supabase!} organizationId={membership.organization_id} userId={session.user.id} students={students} userRole={membership.role} professorModality={professorModality} onBack={()=>setPage('home')}/>);
 
   if (page === 'assessments') return moduleHeader(<StudentAssessments supabase={supabase!} organizationId={membership.organization_id} professorId={professorId} userId={session.user.id} students={students} onBack={()=>setPage('home')}/>);
 
