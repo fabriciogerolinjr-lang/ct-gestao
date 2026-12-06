@@ -209,3 +209,15 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
   .welcome-copy{grid-column:1}
   .welcome::before{background-size:auto 130%;background-position:center center;opacity:.12}
 }
+
+
+/* Limpa os boxes azuis: mantém apenas a marca oficial do CT como fundo */
+.welcome:after,
+.workspace-card:after{
+  content:none!important;
+  display:none!important;
+  box-shadow:none!important;
+}
+.welcome{
+  background:linear-gradient(115deg,#071d35 0%,#103d68 58%,#0b5e95 100%)!important;
+}
