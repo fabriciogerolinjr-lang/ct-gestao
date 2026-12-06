@@ -49,3 +49,15 @@
 .st-training-day-toggle>strong{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#eaf2fc;color:#2368b2;font-size:20px;line-height:1}
 .st-training-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;border-top:1px solid #e3ebf4;background:#fff}
 @media(max-width:480px){.st-training-times{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Logo completa como marca d'água no banner da área de alunos */
+.st-hero{position:relative;isolation:isolate;overflow:hidden;min-height:164px}
+.st-hero-watermark{position:absolute;z-index:-1;right:8px;top:50%;transform:translateY(-50%);width:min(76%,390px);max-height:145px;object-fit:contain;opacity:.20;pointer-events:none;filter:brightness(0) invert(1)}
+.st-hero-content{position:relative;z-index:1;max-width:75%}
+.st-hero>.st-light{position:relative;z-index:2;flex:0 0 auto}
+@media(max-width:650px){
+ .st-hero{min-height:164px;padding:22px 20px}
+ .st-hero-watermark{right:-14px;width:82%;max-height:135px;opacity:.19}
+ .st-hero-content{max-width:78%}
+}
