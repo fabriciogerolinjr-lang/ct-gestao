@@ -35,7 +35,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $assignment$
 declare
   v_student_modality text;
   v_professor_modality text;
@@ -58,7 +58,7 @@ begin
   end if;
   return new;
 end;
-$;
+$assignment$;
 
 drop trigger if exists validate_student_professor_assignment on public.student_professor_assignments;
 create trigger validate_student_professor_assignment
