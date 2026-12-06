@@ -125,7 +125,7 @@ export default function App() {
 
   if (!membership) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Acesso ainda não vinculado</h1><p>Sua conta foi autenticada, mas ainda não possui um vínculo ativo com a organização CT Personal e Pilates. O acesso precisa ser associado ao perfil correto antes de abrir os dados.</p>{error && <div className="alert error">{error}</div>}<button className="secondary full" onClick={()=>void loadWorkspace()} disabled={refreshing}>{refreshing?'Verificando…':'Verificar novamente'}</button><button className="text-button" onClick={signOut}>Sair</button></section></main>;
 
-  const moduleHeader = (content: ReactNode) => <main className="app-shell module-shell"><header className="module-topbar"><Brand/><div className="module-account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header>{content}</main>;
+  const moduleHeader = (content: ReactNode) => <main className="app-shell module-shell"><header className="module-topbar"><div className="module-account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header>{content}</main>;
 
   if (page === 'students' || page === 'newStudent') return moduleHeader(<Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} userId={session.user.id} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>);
 
