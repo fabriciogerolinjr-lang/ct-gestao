@@ -43,8 +43,6 @@ Deno.serve(async (req: Request) => {
     .eq("organization_id", organizationId).eq("modality", modality).eq("active", true).maybeSingle();
   if (existingModality) return json({ error: "Já existe um professor ativo cadastrado para esta modalidade." }, 409);
 
-  const { data: existingProfile } = await admin.from("profiles").select("user_id").ilike("user_id", "00000000-0000-0000-0000-000000000000").maybeSingle();
-  void existingProfile;
   const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
     data: { full_name: fullName, organization_id: organizationId, role: "professor", modality },
     redirectTo: "https://fabriciogerolinjr-lang.github.io/ct-gestao/",
@@ -62,7 +60,7 @@ Deno.serve(async (req: Request) => {
     await admin.auth.admin.deleteUser(userId);
     return json({ error: "O convite não pôde ser associado à organização." }, 500);
   }
-  const professor = await admin.from("professor_settings").insert({ organization_id: organizationId, professor_user_id: userId, modality, active: true });
+  const professor = await admin.from("professor_settings").insert({ organization_id: organizationId, professor_user_id: userId, modality, email, active: true });
   if (professor.error) {
     await admin.from("organization_memberships").delete().eq("organization_id", organizationId).eq("user_id", userId);
     await admin.auth.admin.deleteUser(userId);
