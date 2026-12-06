@@ -8,7 +8,7 @@ import { supabase, supabaseReady } from './lib/supabaseClient';
 const OWNER_BOOTSTRAP_EMAIL = 'fabriciogerolinjr@gmail.com';
 
 type Membership = { organization_id: string; role: string; status: string; organizations?: { name: string; slug: string }[] | null };
-type Student = { id: string; full_name: string; birth_date?: string | null; assigned_professor_id?: string | null; phone?: string | null; email?: string | null; status: string; notes?: string | null };
+type Student = { id: string; full_name: string; birth_date: string | null; assigned_professor_id: string | null; phone: string | null; email: string | null; status: string; notes: string | null };
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
