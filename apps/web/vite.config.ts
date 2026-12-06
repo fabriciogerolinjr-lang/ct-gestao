@@ -1,2 +1,7 @@
 import { defineConfig } from 'vite';
-export default defineConfig({});
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  base: '/ct-gestao/',
+  plugins: [react()],
+});
