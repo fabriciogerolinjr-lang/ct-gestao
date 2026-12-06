@@ -156,3 +156,33 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
 .modules-heading{margin-top:34px}
 @media(max-width:760px){.welcome{grid-template-columns:120px minmax(0,1fr);gap:15px;padding:20px;min-height:0}.welcome-brand{min-height:110px;padding:9px;border-radius:15px}.welcome-brand img{max-height:92px}.welcome-copy{grid-column:2}.welcome h1{font-size:27px}.welcome p:last-child{font-size:12px}.welcome .role-chip{grid-column:1/-1;justify-self:start}.overview-grid{gap:9px}.overview-card{min-height:90px;padding:13px 11px;gap:9px}.overview-icon{width:34px;height:34px;flex-basis:34px;border-radius:11px;font-size:18px}.overview-card strong{font-size:22px}.overview-card small{font-size:10px;line-height:1.35}}
 @media(max-width:420px){.welcome{grid-template-columns:1fr;gap:13px}.welcome-brand{width:100%;min-height:100px}.welcome-brand img{max-height:90px;width:min(100%,210px)}.welcome-copy{grid-column:1}.welcome .role-chip{grid-column:1}.overview-grid{grid-template-columns:1fr}.overview-card{min-height:76px}.overview-card strong{font-size:23px}}
+
+
+/* Marca d'água ampla da identidade CT no painel inicial */
+.app-shell:not(.module-shell){position:relative;isolation:isolate}
+.app-shell:not(.module-shell)::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  top:170px;
+  left:0;
+  right:0;
+  bottom:0;
+  background-image:url("../ct-logo-icone.svg");
+  background-repeat:no-repeat;
+  background-position:center 42%;
+  background-size:clamp(320px,58vw,660px) auto;
+  opacity:.075;
+  filter:brightness(0) saturate(100%) invert(17%) sepia(28%) saturate(1430%) hue-rotate(174deg);
+}
+.app-shell:not(.module-shell)>*{position:relative;z-index:1}
+.app-shell:not(.module-shell)>.welcome:after{content:none}
+@media(max-width:600px){
+  .app-shell:not(.module-shell)::before{
+    top:155px;
+    background-position:center 32%;
+    background-size:min(88vw,430px) auto;
+    opacity:.065;
+  }
+}
