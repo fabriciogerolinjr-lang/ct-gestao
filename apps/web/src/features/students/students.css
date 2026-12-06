@@ -5,3 +5,5 @@
 .st-card input,.st-card select,.st-card textarea,.st-listhead input{min-width:0;max-width:100%;box-sizing:border-box}
 .st-card input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
 .st-card form>*{min-width:0}
+
+.st-anam-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(145deg,#f4f8ff,#fff)}.st-anam-cta h2{margin:5px 0}.st-anam-cta p{margin:0;color:#657b94;line-height:1.5}.st-anam-cta .st-primary{white-space:nowrap;min-height:48px}.st-card form h3{color:#1b4778;font-size:17px;margin:22px 0 10px;padding-top:12px;border-top:1px solid #e4ebf4}.st-card form h3:first-of-type{border-top:0;margin-top:8px}.st-card form textarea{width:100%;box-sizing:border-box;min-height:84px}@media(max-width:650px){.st-anam-cta{align-items:stretch;flex-direction:column}.st-anam-cta .st-primary{width:100%}}
