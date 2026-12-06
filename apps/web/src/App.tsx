@@ -140,5 +140,17 @@ export default function App() {
 }
 
 function Brand({compact=false}:{compact?:boolean}) {
-  return <div className={compact?'brand compact':'brand'}><div className="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="presentation"><path d="M23 8a16 16 0 1 0 15 22" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/><path d="M28 14h13M34.5 14v22" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round"/><path d="M9 37h25" fill="none" stroke="#8bd5ff" strokeWidth="3" strokeLinecap="round"/></svg></div><div className="brand-copy"><strong>CT <em>GESTÃO</em></strong><small>PERSONAL <i>•</i> PILATES</small></div></div>;
+  return <div className={compact?'brand compact':'brand'}>
+    <div className="brand-mark" aria-label="Símbolo CT Centro de Treinamento">
+      <svg viewBox="0 0 100 72" role="img" aria-hidden="true">
+        <path d="M48 9C25 -1 5 15 5 37c0 20 17 31 37 25" fill="none" stroke="#0788ed" strokeWidth="12" strokeLinecap="round"/>
+        <path d="M43 13h48L76 28H62L48 57H29l17-34h-8z" fill="#f8fcff"/>
+        <path d="M54 44l7-8 7 4 5-6 5 4-8 12-9-3-5 7-6-4z" fill="#087ee0"/>
+        <circle cx="79" cy="34" r="3.5" fill="#087ee0"/>
+        <path d="M61 49l-7 12m16-11 7 9m-16-13-8-1" stroke="#087ee0" strokeWidth="3.2" strokeLinecap="round"/>
+        <path d="M9 9C25 -1 65 -3 89 13" fill="none" stroke="#0788ed" strokeWidth="4" strokeLinecap="round"/>
+      </svg>
+    </div>
+    <div className="brand-copy"><strong>CT <em>GESTÃO</em></strong><small>CENTRO DE TREINAMENTO</small><small className="brand-subline">PERSONAL <i>•</i> PILATES</small></div>
+  </div>;
 }
