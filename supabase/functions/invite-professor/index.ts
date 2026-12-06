@@ -44,7 +44,7 @@ Deno.serve(async (req: Request) => {
   if (existingModality) return json({ error: "Já existe um professor ativo cadastrado para esta modalidade." }, 409);
 
   const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
-    data: { full_name: fullName, organization_id: organizationId, role: "professor", modality },
+    data: { full_name: fullName, organization_id: organizationId, role: "professor", modality, must_set_password: true },
     redirectTo: "https://fabriciogerolinjr-lang.github.io/ct-gestao/",
   });
   if (inviteError || !invited.user) return json({ error: inviteError?.message || "Não foi possível enviar o convite." }, 400);
