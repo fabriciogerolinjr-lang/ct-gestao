@@ -182,3 +182,30 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
 @media(max-width:420px){
   .welcome::before{background-size:auto 125%;background-position:center 58%;opacity:.11}
 }
+
+
+/* Banner inicial: somente o fundo azul e a marca d'água do CT */
+.welcome{
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:20px;
+}
+.welcome-brand{display:none!important}
+.welcome-copy{grid-column:1;max-width:760px}
+.welcome::before{
+  background-image:url("../ct-logo-icone.svg");
+  background-size:auto 155%;
+  background-position:center center;
+  opacity:.14;
+  filter:brightness(0) invert(1);
+}
+@media(max-width:760px){
+  .welcome{grid-template-columns:minmax(0,1fr);gap:14px}
+  .welcome-copy{grid-column:1}
+  .welcome .role-chip{grid-column:1}
+  .welcome::before{background-size:auto 140%;background-position:center center;opacity:.13}
+}
+@media(max-width:420px){
+  .welcome{grid-template-columns:minmax(0,1fr)}
+  .welcome-copy{grid-column:1}
+  .welcome::before{background-size:auto 130%;background-position:center center;opacity:.12}
+}
