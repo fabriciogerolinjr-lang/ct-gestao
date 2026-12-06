@@ -56,6 +56,7 @@ export default function Students({supabase,organizationId,students,canManage,use
   const enc=(s:string)=>new TextEncoder().encode(s),objs:Uint8Array[]=[];const add=(s:string|Uint8Array)=>{objs.push(typeof s==='string'?enc(s):s);return objs.length;};
   const catalog=add(''),pages=add(''),regular=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'),bold=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
   const ih=enc('<< /Type /XObject /Subtype /Image /Width 1200 /Height 280 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'),image=add(new Uint8Array([...ih,...jpg,...enc('\nendstream')]));
+  let chartPageStarted=false;
   const chartRows=(title:string,items:{label:string;first:number|null;second:number|null;unit:string}[])=>{
    const valid=items.filter(item=>item.first!==null&&item.second!==null&&Number.isFinite(item.first)&&Number.isFinite(item.second));
    if(!valid.length)return;
@@ -92,7 +93,7 @@ export default function Students({supabase,organizationId,students,canManage,use
 
   txt(48,675,17,comparison?'RELATORIO COMPARATIVO DE AVALIACOES':'RELATORIO DE AVALIACAO FISICA','F2',blue);txt(48,653,11,selected?.full_name||'Aluno','F2',ink);txt(48,635,9,comparison?'De '+date(a.assessment_date)+' para '+date(comparison.assessment_date):'Data: '+date(a.assessment_date)+'   |   Tipo: '+(a.assessment_type==='initial'?'Avaliacao inicial':a.assessment_type==='reassessment'?'Reavaliacao':'Avaliacao especifica'),'F1','0.38 0.45 0.52');commands.push(blue+' RG 48 622 m 547 622 l 2 w S');y=602;groups.forEach(section);finish();
   if(comparison){
-   page++;y=680;commands=[];let chartPageStarted=false;
+   page++;y=680;commands=[];
    chartRows('GRAFICO | COMPOSICAO CORPORAL',[
     {label:'Peso',first:a.weight_kg,second:comparison.weight_kg,unit:'kg'},
     {label:'IMC',first:a.bmi,second:comparison.bmi,unit:''},
