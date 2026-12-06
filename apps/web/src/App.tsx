@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import StudentAssessments from './features/assessments/StudentAssessments';
 import { supabase, supabaseReady } from './lib/supabaseClient';
@@ -57,7 +58,7 @@ export default function App() {
 
   useEffect(() => { if (session) void loadWorkspace(); }, [session?.user?.id]);
 
-  async function signIn(event: React.FormEvent) {
+  async function signIn(event: FormEvent) {
     event.preventDefault();
     if (!supabase) return;
     setBusy(true); setError(''); setNotice('');
