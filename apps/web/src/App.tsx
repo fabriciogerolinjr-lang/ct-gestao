@@ -4,7 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import StudentAssessments from './features/assessments/StudentAssessments';
 import { supabase, supabaseReady } from './lib/supabaseClient';
 
-type Membership = { organization_id: string; role: string; status: string; organizations?: { name: string; slug: string } | null };
+type Membership = { organization_id: string; role: string; status: string; organizations?: { name: string; slug: string }[] | null };
 type Student = { id: string; full_name: string; birth_date?: string | null; assigned_professor_id?: string | null };
 
 export default function App() {
@@ -81,7 +81,7 @@ export default function App() {
     await supabase.auth.signOut(); setMembership(null); setStudents([]); setPage('home');
   }
 
-  const orgName = membership?.organizations?.name || 'CT Personal e Pilates';
+  const orgName = membership?.organizations?.[0]?.name || 'CT Personal e Pilates';
   const roleName = useMemo(() => ({ owner: 'Proprietário', admin: 'Administrador', manager: 'Gestor', finance: 'Financeiro', reception: 'Recepção', professor: 'Professor', student: 'Aluno' } as Record<string,string>)[membership?.role || ''] || membership?.role || '', [membership?.role]);
 
   if (!supabaseReady) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Configuração necessária</h1><p>O aplicativo está criado, mas faltam as variáveis de conexão. Configure a URL e a chave pública do Supabase no ambiente de publicação.</p></section></main>;
