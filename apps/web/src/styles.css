@@ -1,2 +1,82 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{font-family:Inter,system-ui,sans-serif;color:#142a47;background:#f2f6fc;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.setup-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 85% 10%,#7b6acb28,transparent 34%),linear-gradient(145deg,#0c2342,#174d80)}.login-card,.loading-card{width:min(100%,440px);background:#fff;border:1px solid #ffffff80;border-radius:26px;padding:30px;box-shadow:0 24px 70px #06172c55}.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#2e8af0,#1659ac);display:grid;place-items:center;color:#fff;font-size:19px;font-weight:800;box-shadow:0 5px 0 #104783,0 9px 18px #1762bc40}.brand strong,.brand small{display:block;letter-spacing:.08em}.brand strong{font-size:15px;color:#142e50}.brand small{font-size:9px;color:#7b8ba1;margin-top:4px}.brand.compact{margin:0}.brand.compact .brand-mark{width:40px;height:40px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;color:#657d9d}.login-card h1{font-size:27px;margin:8px 0}.muted{color:#72839a;line-height:1.55}.login-card form{display:grid;gap:15px;margin-top:24px}.login-card label{display:grid;gap:7px;font-size:13px;font-weight:700}.login-card input{height:50px;border:1px solid #d4dfed;border-radius:12px;padding:0 14px;font-size:16px;outline:none}.login-card input:focus{border-color:#2375d8;box-shadow:0 0 0 3px #2375d825}.primary,.secondary{min-height:48px;border:0;border-radius:13px;font-weight:800}.primary{background:linear-gradient(180deg,#3288ef,#1762bb);color:#fff;box-shadow:0 4px 0 #104b91,0 8px 16px #1762bc30}.secondary{background:#eaf1fa;color:#174b80}.full{width:100%}.text-button{background:none;border:0;color:#2867a7;font-size:13px;font-weight:700;padding:10px}.security-note,.footer-note{font-size:11px;color:#8291a5;text-align:center;margin-top:24px}.alert{padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;margin:14px 0}.error{background:#fff0f0;color:#982c35}.success{background:#eaf8ef;color:#176a37}.app-shell{max-width:1120px;margin:0 auto;padding:20px 22px 48px}.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 0 20px;border-bottom:1px solid #dce5f0}.account{display:flex;align-items:center;gap:12px;font-size:12px;color:#63758d}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:38px 0 26px}.welcome h1{font-size:clamp(28px,5vw,38px);margin:8px 0}.welcome p:last-child{color:#70829a;margin:0}.role-chip{background:#e8f0fb;color:#1b5c9f;border:1px solid #d4e2f4;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:800}.workspace-card{background:linear-gradient(120deg,#10284b,#1d548a);border-radius:20px;padding:22px 24px;color:#fff;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 30px #10284b22}.workspace-card .muted{color:#c2d5eb;font-size:12px}.workspace-card h2{margin:5px 0;font-size:22px}.workspace-card p{margin:4px 0 0}.icon-button{width:44px;height:44px;border:1px solid #ffffff55;border-radius:13px;background:#ffffff16;color:white;font-size:27px}.spin{display:inline-block;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.section-title{font-size:18px;margin:30px 0 14px}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.module-card{position:relative;text-align:left;min-height:138px;background:#fff;border:1px solid #dce5f0;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#173452;box-shadow:0 6px 18px #17395d0a}.module-card:not(.disabled):active{transform:translateY(2px)}.module-icon{font-size:22px;color:#2776cb}.module-card strong{font-size:15px}.module-card small{color:#7b8da4}.module-arrow{position:absolute;right:18px;top:18px;color:#3478b9;font-size:23px}.module-card.disabled{opacity:.65;cursor:default}.loading-card{color:#234}.footer-note{margin-top:34px}@media(max-width:600px){.login-card{padding:25px 22px}.app-shell{padding:14px 14px 34px}.account span{display:none}.welcome{align-items:flex-start;flex-direction:column;padding:28px 0 20px}.workspace-card{padding:18px}.module-grid{gap:10px}.module-card{min-height:128px;padding:16px}.module-card strong{font-size:14px}}
+/* =========================================
+   CT PERSONAL E PILATES — identidade visual
+   Azul profundo + azul claro + branco
+   ========================================= */
+:root{--ct-navy:#102b4e;--ct-blue:#1768bd;--ct-sky:#75c9f4;--ct-ice:#eaf5fc;--ct-paper:#f3f8fc;--ct-ink:#183653;--ct-muted:#6e8298;--ct-line:#d9e7f1}
+body{background:var(--ct-paper);color:var(--ct-ink)}
+.setup-screen{background:radial-gradient(ellipse at 12% 8%,#5cb9ed35,transparent 34%),radial-gradient(ellipse at 90% 90%,#2778bc38,transparent 38%),linear-gradient(145deg,#081d36 0%,#103b65 54%,#15588c 100%)}
+.login-card,.loading-card{border:1px solid #ffffffa8;border-radius:28px;box-shadow:0 28px 90px #06172c66}
+.brand{gap:13px;margin-bottom:30px}
+.brand-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#8bd8ff 0%,#43a9e7 40%,#1768bd 100%);color:#fff;display:grid;place-items:center;box-shadow:inset 0 1px 0 #ffffff80,0 7px 0 #0d477b,0 13px 25px #1762bc45}
+.brand-mark svg{width:39px;height:39px;filter:drop-shadow(0 1px 1px #0c3d66)}
+.brand-copy strong,.brand-copy small{display:block;letter-spacing:.11em}
+.brand-copy strong{font-size:16px;color:#143454;font-weight:900}
+.brand-copy strong em{font-style:normal;color:#247bc0}
+.brand-copy small{font-size:9px;color:#7b91a7;margin-top:5px;font-weight:800;letter-spacing:.18em}
+.brand-copy small i{font-style:normal;color:#52aee3;padding:0 3px}
+.brand.compact .brand-mark{width:46px;height:46px}
+.brand.compact .brand-mark svg{width:34px;height:34px}
+.brand.compact .brand-copy strong{font-size:14px}
+.brand.compact .brand-copy small{font-size:8px}
+.login-card .eyebrow,.app-shell .eyebrow{color:#3c8ec7}
+.login-card h1{color:var(--ct-navy);letter-spacing:-.035em}
+.login-card input{border-color:#d6e5f0;background:#fbfdff}
+.login-card input:focus{border-color:#48a9e2;box-shadow:0 0 0 4px #48a9e21f}
+.primary{background:linear-gradient(135deg,#2997df,#1768bd);box-shadow:0 4px 0 #104d88,0 10px 20px #1762bc30}
+.app-shell{max-width:1180px;padding:20px 24px 54px}
+.topbar{padding:7px 0 18px;border-bottom:1px solid var(--ct-line)}
+.account{color:#6b8197}
+.account .text-button{color:#1768bd;border-radius:10px}
+.welcome{position:relative;overflow:hidden;margin:25px 0 20px;padding:32px 34px;border:1px solid #d7e9f5;border-radius:25px;background:linear-gradient(115deg,#fff 0%,#f4faff 58%,#e5f4fc 100%);box-shadow:0 12px 32px #164a7410}
+.welcome:after{content:"CT";position:absolute;right:25px;bottom:-45px;font-size:180px;line-height:1;font-weight:900;letter-spacing:-.12em;color:#2d92cb0b;pointer-events:none}
+.welcome>div:first-child{position:relative;z-index:1}
+.welcome .eyebrow{font-size:10px;letter-spacing:.16em;color:#388cc0}
+.welcome .eyebrow span{color:#7bcaf0}
+.welcome h1{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.045em;color:#102b4e;margin:10px 0 9px;max-width:650px}
+.welcome h1 span{color:#278ac6}
+.welcome p:last-child{color:#6d8198;font-size:14px}
+.role-chip{position:relative;z-index:1;background:#e5f4fc;color:#1768a8;border:1px solid #c9e6f5;padding:10px 15px;white-space:nowrap}
+.role-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#43b7d8;margin-right:5px;box-shadow:0 0 0 3px #43b7d822}
+.workspace-card{position:relative;overflow:hidden;background:linear-gradient(115deg,#0c2949 0%,#14548a 68%,#237db2 100%);border:1px solid #ffffff22;border-radius:22px;padding:25px 27px;box-shadow:0 14px 32px #10284b24}
+.workspace-card:after{content:"";position:absolute;width:220px;height:220px;right:70px;top:-140px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
+.workspace-card>div,.workspace-card>button{position:relative;z-index:1}
+.workspace-card .muted{color:#b9d8ed}
+.workspace-card h2{font-size:24px;letter-spacing:-.025em}
+.icon-button{background:#ffffff18;border-color:#ffffff55;backdrop-filter:blur(8px)}
+.modules-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 14px}
+.modules-heading .eyebrow{margin:0 0 5px}
+.modules-heading>span{font-size:9px;letter-spacing:.16em;font-weight:800;color:#9aafc1}
+.section-title{font-size:22px;letter-spacing:-.03em;color:#143454;margin:0}
+.module-grid{gap:15px}
+.module-card{min-height:150px;border:1px solid #dce8f1;border-radius:20px;padding:21px;background:linear-gradient(145deg,#fff,#fafdff);box-shadow:0 8px 22px #17395d0a;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.module-card:not(.disabled):hover{transform:translateY(-3px);border-color:#9ed4ef;box-shadow:0 15px 28px #1768bd18}
+.module-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e5f6ff,#d9edfb);color:#1876b8;font-size:23px}
+.module-card strong{font-size:16px;color:#173956;letter-spacing:-.015em}
+.module-card small{font-size:12px;color:#748aa0}
+.module-arrow{right:19px;top:19px;color:#2d8ec5;font-size:25px}
+.module-card.disabled{background:#f8fafc;box-shadow:none}
+.footer-note{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:42px;color:#7b90a4}
+.footer-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#75c9f4,#1768bd);color:white;font-size:12px;font-weight:900}
+.footer-note b,.footer-note small{display:block;text-align:left}
+.footer-note b{font-size:10px;letter-spacing:.15em;color:#42617e}
+.footer-note small{font-size:8px;letter-spacing:.12em;margin-top:3px}
+@media(max-width:600px){
+ .app-shell{padding:12px 12px 36px}
+ .welcome{padding:23px 20px;margin:17px 0 14px;border-radius:20px}
+ .welcome:after{font-size:120px;right:12px;bottom:-26px}
+ .welcome h1{font-size:30px}
+ .workspace-card{padding:20px;border-radius:18px}
+ .modules-heading{align-items:flex-start;flex-direction:column;margin:27px 0 12px}
+ .modules-heading>span{font-size:8px}
+ .section-title{font-size:20px}
+ .module-grid{gap:10px}
+ .module-card{min-height:142px;padding:15px;border-radius:17px}
+ .module-icon{width:37px;height:37px;border-radius:12px}
+ .module-card strong{font-size:14px}
+ .module-card small{font-size:11px;line-height:1.4}
+ .module-arrow{right:13px;top:13px}
+ .brand.compact .brand-mark{width:42px;height:42px}
+ .account{gap:4px}
+}
