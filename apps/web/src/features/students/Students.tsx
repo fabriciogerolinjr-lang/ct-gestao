@@ -19,21 +19,23 @@ export default function Students({supabase,organizationId,students,canManage,use
  const [assessments,setAssessments]=useState<Assessment[]>([]),[charges,setCharges]=useState<Charge[]>([]),[payments,setPayments]=useState<Payment[]>([]),[detailLoading,setDetailLoading]=useState(false),[chosenAssessment,setChosenAssessment]=useState<Assessment|null>(null),[compareOpen,setCompareOpen]=useState(false),[compareA,setCompareA]=useState(''),[compareB,setCompareB]=useState('');
  const [anamnesis,setAnamnesis]=useState<Record<string,string>>({}),[anamnesisId,setAnamnesisId]=useState<string|null>(null);
  const [studentSchedules,setStudentSchedules]=useState<StudentSchedule[]>([]);
- const [pilatesSlots,setPilatesSlots]=useState<string[]>([]),[musculacaoSlots,setMusculacaoSlots]=useState<string[]>([]);
+ type ScheduleDraft={modality:'pilates'|'musculacao';weekday:number;starts_at:string};
+ const [scheduleSlots,setScheduleSlots]=useState<ScheduleDraft[]>([]);
+ const [scheduleModality,setScheduleModality]=useState<'pilates'|'musculacao'>('musculacao');
  const [scheduleDay,setScheduleDay]=useState('3'),[scheduleTime,setScheduleTime]=useState('06:00');
  const canCreate=canManage||userRole==='professor';
  const timeOptions=['06:00','07:00','08:00','09:00','10:00','15:00','16:00','17:00','18:00','19:00','20:00'];
- const slotLabel=(key:string)=>{const [d,t]=key.split('|');return (weekdayNames[Number(d)]||'Dia')+' · '+t;};
- function addScheduleSlot(target:'pilates'|'musculacao'){const key=scheduleDay+'|'+scheduleTime;const setter=target==='pilates'?setPilatesSlots:setMusculacaoSlots;setter(current=>current.includes(key)?current:[...current,key].sort());}
+ const slotLabel=(slot:ScheduleDraft)=> (weekdayNames[slot.weekday]||'Dia')+' · '+slot.starts_at;
+ function addScheduleSlot(){const slot={modality:scheduleModality,weekday:Number(scheduleDay),starts_at:scheduleTime};setScheduleSlots(current=>current.some(item=>item.modality===slot.modality&&item.weekday===slot.weekday&&item.starts_at===slot.starts_at)?current:[...current,slot].sort((a,b)=>a.weekday-b.weekday||a.starts_at.localeCompare(b.starts_at)));}
  const list=useMemo(()=>students.filter(s=>s.full_name.toLowerCase().includes(q.toLowerCase())||(s.phone||'').includes(q)).sort((a,b)=>a.full_name.localeCompare(b.full_name,'pt-BR')),[students,q]);
- function edit(s?:Student){setEditing(s||null);setName(s?.full_name||'');setPhone(s?.phone||'');setEmail(s?.email||'');setBirth(s?.birth_date||'');setBirthDisplay(s?.birth_date?s.birth_date.split('-').reverse().join('/'):'');setModality(s?.modality||'');setPilatesSlots([]);setMusculacaoSlots([]);setNotes(s?.notes||'');setStatus(s?.status||'active');setError('');setOk('');}
+ function edit(s?:Student){setEditing(s||null);setName(s?.full_name||'');setPhone(s?.phone||'');setEmail(s?.email||'');setBirth(s?.birth_date||'');setBirthDisplay(s?.birth_date?s.birth_date.split('-').reverse().join('/'):'');setModality(s?.modality||'');setScheduleSlots([]);setScheduleModality(userRole==='professor'?(professorModality||'musculacao'):'musculacao');setNotes(s?.notes||'');setStatus(s?.status||'active');setError('');setOk('');}
  async function save(e:FormEvent){
   e.preventDefault();
   if(!name.trim()){setError('Informe o nome completo.');return;}
   if(!modality){setError('Selecione a modalidade do aluno.');return;}
   if(userRole==='professor'&&(!professorId||!professorModality)){setError('Seu perfil de professor ainda não está vinculado a uma modalidade. Peça ao administrador para revisar sua equipe.');return;}
-  if(!editing&&userRole==='professor'&&professorModality==='pilates'&&!pilatesSlots.length){setError('Inclua pelo menos um dia e horário para o aluno.');return;}
-  if(!editing&&userRole==='professor'&&professorModality==='musculacao'&&!musculacaoSlots.length){setError('Inclua pelo menos um dia e horário para o aluno.');return;}
+  if(!editing&&!scheduleSlots.length){setError('Inclua pelo menos um dia e horário para o aluno.');return;}
+  if(userRole==='professor'&&scheduleSlots.some(slot=>slot.modality!==professorModality)){setError('Seu perfil só pode cadastrar horários da modalidade vinculada a você.');return;}
   setBusy(true);setError('');setOk('');
   const payload={full_name:name.trim(),phone:phone.trim()||null,email:email.trim()||null,birth_date:birth||null,modality,notes:notes.trim()||null,status};
   try{
@@ -43,12 +45,7 @@ export default function Students({supabase,organizationId,students,canManage,use
    if(result.error)throw result.error;
    const savedStudent=result.data as Student;
    if(!editing){
-    const rows:{organization_id:string;student_id:string;weekday:number;starts_at:string;modality:'pilates'|'musculacao';created_by:string}[]=[];
-    const addRows=(m:'pilates'|'musculacao',slots:string[])=>{
-     if(userRole==='professor'&&professorModality!==m)return;
-     slots.forEach(key=>{const [day,time]=key.split('|');rows.push({organization_id:organizationId,student_id:savedStudent.id,weekday:Number(day),starts_at:time,modality:m,created_by:userId});});
-    };
-    addRows('pilates',pilatesSlots);addRows('musculacao',musculacaoSlots);
+    const rows=scheduleSlots.map(slot=>({organization_id:organizationId,student_id:savedStudent.id,weekday:slot.weekday,starts_at:slot.starts_at,modality:slot.modality,created_by:userId}));
     if(userRole==='professor'&&professorId&&professorModality){
      const assignment=await supabase.from('student_professor_assignments').insert({organization_id:organizationId,student_id:savedStudent.id,professor_id:professorId,modality:professorModality,created_by:userId});
      if(assignment.error)throw assignment.error;
@@ -73,17 +70,7 @@ export default function Students({supabase,organizationId,students,canManage,use
  }
  async function saveAnamnesis(e:FormEvent){e.preventDefault();if(!selected)return;setBusy(true);setError('');setOk('');try{const payload={organization_id:organizationId,student_id:selected.id,notes:Object.values(anamnesis).filter(Boolean).join(' · '),anamnesis,updated_by:userId};const r=anamnesisId?await supabase.from('student_health_notes').update(payload).eq('id',anamnesisId).select('id').single():await supabase.from('student_health_notes').insert(payload).select('id').single();if(r.error)throw r.error;setAnamnesisId(r.data.id);setOk('Anamnese salva com sucesso.');setMode('detail');}catch{setError('Não foi possível salvar a anamnese. Verifique sua conexão e tente novamente.');}finally{setBusy(false);}}
  const anamField=(key:string,label:string,placeholder:string)=> <label>{label}<textarea rows={3} value={anamnesis[key]||''} onChange={e=>setAnamnesis(v=>({...v,[key]:e.target.value}))} placeholder={placeholder}/></label>;
- const schedulePanel=(m:'pilates'|'musculacao',slots:string[])=> <fieldset className={'st-training-schedule '+(m==='pilates'?'st-training-schedule--pilates':'st-training-schedule--musculacao')}>
-  <legend>{m==='pilates'?'🧘 Pilates · azul-claro':'🏋️ Musculação · azul-escuro'}</legend>
-  <p>Escolha os dias e horários que entrarão automaticamente na agenda ao salvar o cadastro.</p>
-  <div className="st-schedule-add-row">
-   <label>Dia<select value={scheduleDay} onChange={e=>setScheduleDay(e.target.value)}>{[1,2,3,4,5].map(d=><option key={d} value={d}>{weekdayNames[d]}</option>)}</select></label>
-   <label>Horário<select value={scheduleTime} onChange={e=>setScheduleTime(e.target.value)}>{timeOptions.map(t=><option key={t}>{t}</option>)}</select></label>
-   <button type="button" onClick={()=>addScheduleSlot(m)}>＋ Adicionar</button>
-  </div>
-  <div className="st-schedule-selected">{slots.length?slots.map(key=><span key={key}>{slotLabel(key)}<button type="button" aria-label="Remover horário" onClick={()=> (m==='pilates'?setPilatesSlots:setMusculacaoSlots)(current=>current.filter(x=>x!==key))}>×</button></span>):<small>Nenhum horário selecionado.</small>}</div>
- </fieldset>;
- const scheduleEditor=()=> <section className="st-registration-schedules"><h3>📅 Dias e horários do aluno</h3><p>O horário escolhido aqui será enviado diretamente para a agenda, com a cor da modalidade.</p>{(modality==='pilates'||modality==='ambos')&&(userRole!=='professor'||professorModality==='pilates')&&schedulePanel('pilates',pilatesSlots)}{(modality==='musculacao'||modality==='ambos')&&(userRole!=='professor'||professorModality==='musculacao')&&schedulePanel('musculacao',musculacaoSlots)}{userRole==='professor'&&<small>Seu cadastro ficará vinculado à modalidade do seu perfil.</small>}</section>;
+ const scheduleEditor=()=> <section className="st-registration-schedules"><h3>📅 Dias e horários do aluno</h3><p>Adicione cada sessão separadamente. Em cada linha você escolhe a modalidade, o dia e o horário; o sistema contabiliza as sessões semanais e envia tudo para a Agenda.</p><fieldset className={'st-training-schedule '+(scheduleModality==='pilates'?'st-training-schedule--pilates':'st-training-schedule--musculacao')}><legend>Nova sessão semanal</legend><div className="st-schedule-add-row"><label>Modalidade<select value={scheduleModality} onChange={e=>setScheduleModality(e.target.value as 'pilates'|'musculacao')} disabled={userRole==='professor'}><option value="musculacao">Musculação</option><option value="pilates">Pilates</option></select></label><label>Dia<select value={scheduleDay} onChange={e=>setScheduleDay(e.target.value)}>{[1,2,3,4,5,6].map(d=><option key={d} value={d}>{weekdayNames[d]}</option>)}</select></label><label>Horário<select value={scheduleTime} onChange={e=>setScheduleTime(e.target.value)}>{timeOptions.map(t=><option key={t}>{t}</option>)}</select></label><button type="button" onClick={addScheduleSlot}>＋ Adicionar</button></div></fieldset><div className="st-schedule-selected">{scheduleSlots.length?scheduleSlots.map((slot,index)=><span className={slot.modality==='pilates'?'st-slot-pilates':'st-slot-musculacao'} key={`${slot.modality}-${slot.weekday}-${slot.starts_at}`}>{slot.modality==='pilates'?'🧘 Pilates':'🏋️ Musculação'} · {slotLabel(slot)}<button type="button" aria-label="Remover horário" onClick={()=>setScheduleSlots(current=>current.filter((_,i)=>i!==index))}>×</button></span>):<small>Nenhum horário selecionado.</small>}</div><div className="st-schedule-counts"><b>Resumo semanal:</b> {scheduleSlots.filter(slot=>slot.modality==='musculacao').length} sessão(ões) de musculação · {scheduleSlots.filter(slot=>slot.modality==='pilates').length} sessão(ões) de Pilates · {scheduleSlots.length} no total</div>{userRole==='professor'&&<small>Seu perfil só permite cadastrar horários da modalidade vinculada a você. Para incluir as duas modalidades, o cadastro deve ser feito pela gestão.</small>}</section>;
  const openCharges=charges.filter(c=>c.status==='pending'||c.status==='overdue');
  async function openAssessmentPdf(a:Assessment,comparison?:Assessment){
   const clean=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
