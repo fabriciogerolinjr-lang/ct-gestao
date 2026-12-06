@@ -80,3 +80,24 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
  .brand.compact .brand-mark{width:42px;height:42px}
  .account{gap:4px}
 }
+
+/* Símbolo e assinatura extraídos da arte oficial enviada pelo CT */
+.brand{gap:10px}
+.brand-mark{width:76px;height:58px;min-width:76px;border-radius:0;background:transparent;box-shadow:none;padding:0}
+.brand-mark svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px #061b3320)}
+.brand-copy strong{font-size:16px;letter-spacing:.08em;color:#0b2a4a}
+.brand-copy strong em{color:#0788ed}
+.brand-copy small{font-size:8px;letter-spacing:.14em;color:#58718a;margin-top:3px}
+.brand-copy .brand-subline{color:#0788ed;font-size:9px;letter-spacing:.2em}
+.brand.compact .brand-mark{width:68px;height:52px;min-width:68px}
+.brand.compact .brand-copy strong{font-size:13px}
+.brand.compact .brand-copy small{font-size:7px}
+.brand.compact .brand-copy .brand-subline{font-size:8px}
+.setup-screen{background:radial-gradient(ellipse at 15% 8%,#0788ed35,transparent 35%),radial-gradient(ellipse at 92% 90%,#0874c333,transparent 38%),linear-gradient(145deg,#061a30 0%,#092b4d 58%,#07518a 100%)}
+.welcome{background:linear-gradient(115deg,#fff 0%,#f4faff 60%,#e3f3fd 100%)}
+.welcome h1 span{color:#0788ed}
+.workspace-card{background:linear-gradient(115deg,#061d36 0%,#0a3b68 66%,#0877bd 100%)}
+.module-icon{background:linear-gradient(145deg,#e5f6ff,#d9edfb);color:#0788ed}
+.primary{background:linear-gradient(135deg,#078fed,#0869bd);box-shadow:0 4px 0 #064c88,0 10px 20px #0788ed30}
+.footer-mark{background:linear-gradient(145deg,#078fed,#0759a6)}
+@media(max-width:600px){.brand.compact .brand-mark{width:60px;height:48px;min-width:60px}}
