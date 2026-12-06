@@ -9,3 +9,6 @@
 
 .agenda-week-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #dce5f0;border-radius:14px;padding:13px 15px;margin:18px 0}.agenda-week-picker label{display:flex;align-items:center;gap:9px;color:#294461;font-size:13px;font-weight:700}.agenda-week-picker input{border:1px solid #d4dfed;border-radius:9px;padding:8px;color:#183754;font:inherit}.agenda-week-picker>span{font-size:11px;color:#7a8ba0}.agenda-day-toggle h2 small{font-size:11px;color:#8192a6;font-weight:600;margin-left:5px}.agenda-student-chip small{display:inline-block;font-size:9px;font-weight:700;opacity:.7;margin-left:4px}
 @media(max-width:700px){.agenda-week-picker{align-items:flex-start;flex-direction:column}.agenda-week-picker label{flex-wrap:wrap}.agenda-week-picker input{max-width:165px}}
+
+.agenda-week-nav{border:1px solid #d4dfed;background:#f6faff;color:#2466a4;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}.agenda-edit-student{color:#174d80!important;font:inherit!important;text-align:left;flex:1;cursor:pointer}
+@media(max-width:700px){.agenda-week-nav{padding:8px 9px}.agenda-week-picker{gap:9px}}
