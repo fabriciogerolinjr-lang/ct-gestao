@@ -20,8 +20,8 @@ export function calculateJacksonPollock7(
   sites: Partial<JP7Sites>, ageYears: number, sex: JP7Sex, weightKg?: number,
 ): JP7Result {
   const keys = JP7_SITE_LABELS.map(({ key }) => key);
-  if (!Number.isInteger(ageYears) || ageYears < 18 || ageYears > 100)
-    throw new Error("Informe uma idade válida entre 18 e 100 anos para esta equação.");
+  if (!Number.isInteger(ageYears) || ageYears < 18 || ageYears > 61)
+    throw new Error("Informe uma idade válida entre 18 e 61 anos para esta equação.");
   if (keys.some((key) => !Number.isFinite(sites[key]) || (sites[key] as number) <= 0))
     throw new Error("Preencha as sete dobras com valores maiores que zero.");
   if (weightKg !== undefined && (!Number.isFinite(weightKg) || weightKg <= 0))
