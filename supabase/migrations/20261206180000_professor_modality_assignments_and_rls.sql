@@ -205,3 +205,69 @@ create policy schedule_makeups_professor_delete
     professor_user_id = (select auth.uid())
     and private.is_student_assigned_to_current_professor(organization_id, student_id)
   );
+
+-- Session bookings must belong to both the logged-in professor and their assigned student.
+drop policy if exists bookings_professor_read_own on public.bookings;
+create policy bookings_professor_read_own
+  on public.bookings for select
+  using (
+    exists (
+      select 1
+      from public.class_sessions s
+      join public.professor_settings ps
+        on ps.id = s.professor_id and ps.organization_id = s.organization_id
+      where s.id = bookings.session_id
+        and s.organization_id = bookings.organization_id
+        and ps.professor_user_id = (select auth.uid())
+        and ps.active = true
+    )
+    and private.is_student_assigned_to_current_professor(organization_id, student_id)
+  );
+
+drop policy if exists bookings_professor_insert_own on public.bookings;
+create policy bookings_professor_insert_own
+  on public.bookings for insert
+  with check (
+    created_by = (select auth.uid())
+    and exists (
+      select 1
+      from public.class_sessions s
+      join public.professor_settings ps
+        on ps.id = s.professor_id and ps.organization_id = s.organization_id
+      where s.id = bookings.session_id
+        and s.organization_id = bookings.organization_id
+        and ps.professor_user_id = (select auth.uid())
+        and ps.active = true
+    )
+    and private.is_student_assigned_to_current_professor(organization_id, student_id)
+  );
+
+drop policy if exists bookings_professor_update_own on public.bookings;
+create policy bookings_professor_update_own
+  on public.bookings for update
+  using (
+    exists (
+      select 1
+      from public.class_sessions s
+      join public.professor_settings ps
+        on ps.id = s.professor_id and ps.organization_id = s.organization_id
+      where s.id = bookings.session_id
+        and s.organization_id = bookings.organization_id
+        and ps.professor_user_id = (select auth.uid())
+        and ps.active = true
+    )
+    and private.is_student_assigned_to_current_professor(organization_id, student_id)
+  )
+  with check (
+    exists (
+      select 1
+      from public.class_sessions s
+      join public.professor_settings ps
+        on ps.id = s.professor_id and ps.organization_id = s.organization_id
+      where s.id = bookings.session_id
+        and s.organization_id = bookings.organization_id
+        and ps.professor_user_id = (select auth.uid())
+        and ps.active = true
+    )
+    and private.is_student_assigned_to_current_professor(organization_id, student_id)
+  );
