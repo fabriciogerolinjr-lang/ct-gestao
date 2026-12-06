@@ -58,7 +58,7 @@ export default function App() {
       if (peopleError) throw peopleError;
       setStudents((people || []) as Student[]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Não foi possível carregar seu espaço de trabalho.');
+      setError(e instanceof Error ? 'Não foi possível carregar seu espaço de trabalho. Verifique sua conexão e tente novamente.');
     } finally { setRefreshing(false); }
   }
 
@@ -98,7 +98,7 @@ export default function App() {
     if (!supabase || !email.trim()) { setError('Digite seu e-mail para receber o link de redefinição.'); return; }
     setBusy(true); setError(''); setNotice('');
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim());
-    if (resetError) setError(resetError.message);
+    if (resetError) setError('Não foi possível solicitar a redefinição da senha. Verifique o e-mail e tente novamente.');
     else setNotice('Se o e-mail estiver cadastrado, você receberá as instruções para redefinir a senha.');
     setBusy(false);
   }
