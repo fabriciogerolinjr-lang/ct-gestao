@@ -12,3 +12,13 @@
 
 .agenda-week-nav{border:1px solid #d4dfed;background:#f6faff;color:#2466a4;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}.agenda-edit-student{color:#174d80!important;font:inherit!important;text-align:left;flex:1;cursor:pointer}
 @media(max-width:700px){.agenda-week-nav{padding:8px 9px}.agenda-week-picker{gap:9px}}
+
+.agenda-student-search{position:relative}
+.agenda-student-search>label{display:block}
+.agenda-student-suggestions{display:grid;gap:2px;max-height:210px;overflow:auto;border:1px solid #d4dfed;border-radius:10px;background:#fff;box-shadow:0 8px 22px #18375418}
+.agenda-student-suggestion{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-bottom:1px solid #edf1f7;background:#fff;color:#183754;text-align:left;font:inherit;cursor:pointer}
+.agenda-student-suggestion:last-child{border-bottom:0}
+.agenda-student-suggestion:active{background:#edf6ff}
+.agenda-student-suggestion span:last-child{color:#2869a8;font-size:11px;white-space:nowrap}
+.agenda-no-students{padding:10px 12px;margin:0;color:#71839b;font-size:12px;font-weight:500}
+.agenda-selected-student{margin:0;color:#176a37;font-size:12px;font-weight:700}
