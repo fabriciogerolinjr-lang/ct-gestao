@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { calculateBmi, calculateJacksonPollock7, JP7_SITE_LABELS, type JP7Sex, type JP7Sites } from "../lib/jacksonPollock";
+import { calculateBmi, calculateJacksonPollock7, JP7_SITE_LABELS, type JP7Sex, type JP7Sites } from "../../lib/jacksonPollock";
 import "./student-assessments.css";
 
 type Student = { id: string; full_name: string; birth_date?: string | null };
@@ -31,7 +31,7 @@ const plainLanguage: Record<string,string> = {
   fat_free_mass_kg:"É a estimativa do peso de tudo que não é gordura, incluindo músculos, ossos e água.",
   sum_of_skinfolds_mm:"É a soma das espessuras das sete dobras medidas com adipômetro. Comparar avaliações feitas com técnica e protocolo semelhantes ajuda a acompanhar mudanças."
 };
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => { const d = new Date(); const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return local.toISOString().slice(0,10); };
 const num = (s:string) => s.trim()==="" ? undefined : Number(s.replace(",","."));
 const fmt = (v:number|undefined, suffix="") => v===undefined || !Number.isFinite(v) ? "—" : `${v.toLocaleString("pt-BR",{maximumFractionDigits:2})}${suffix}`;
 function explain(key:string, value:number|undefined, unit:string) {
