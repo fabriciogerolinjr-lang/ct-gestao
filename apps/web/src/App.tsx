@@ -4,6 +4,8 @@ import type { Session } from '@supabase/supabase-js';
 import StudentAssessments from './features/assessments/StudentAssessments';
 import { supabase, supabaseReady } from './lib/supabaseClient';
 
+const OWNER_BOOTSTRAP_EMAIL = 'fabriciogerolinjr@gmail.com';
+
 type Membership = { organization_id: string; role: string; status: string; organizations?: { name: string; slug: string }[] | null };
 type Student = { id: string; full_name: string; birth_date?: string | null; assigned_professor_id?: string | null };
 
@@ -12,9 +14,11 @@ export default function App() {
   const [checking, setChecking] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [firstAccess, setFirstAccess] = useState(false);
   const [membership, setMembership] = useState<Membership | null>(null);
   const [professorId, setProfessorId] = useState('');
   const [students, setStudents] = useState<Student[]>([]);
@@ -67,6 +71,27 @@ export default function App() {
     setBusy(false);
   }
 
+  async function createOwnerAccount(event: FormEvent) {
+    event.preventDefault();
+    if (!supabase) return;
+    if (password.length < 8) { setError('Crie uma senha com pelo menos 8 caracteres.'); return; }
+    if (password !== confirmPassword) { setError('As senhas não coincidem.'); return; }
+    setBusy(true); setError(''); setNotice('');
+    const { data, error: signupError } = await supabase.auth.signUp({
+      email: OWNER_BOOTSTRAP_EMAIL,
+      password,
+      options: { emailRedirectTo: window.location.origin }
+    });
+    if (signupError) {
+      setError(signupError.message.toLowerCase().includes('already') ? 'Este e-mail já possui uma conta. Volte para entrar ou use “Esqueci minha senha”.' : 'Não foi possível iniciar o primeiro acesso. Tente novamente ou fale com o suporte.');
+    } else if (data.session) {
+      setNotice('Conta criada. Seu acesso de proprietário foi ativado.');
+    } else {
+      setNotice('Cadastro iniciado! Confira a caixa de entrada desse e-mail e confirme o endereço para liberar o acesso.');
+    }
+    setBusy(false);
+  }
+
   async function resetPassword() {
     if (!supabase || !email.trim()) { setError('Digite seu e-mail para receber o link de redefinição.'); return; }
     setBusy(true); setError(''); setNotice('');
@@ -86,13 +111,15 @@ export default function App() {
 
   if (!supabaseReady) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Configuração necessária</h1><p>O aplicativo está criado, mas faltam as variáveis de conexão. Configure a URL e a chave pública do Supabase no ambiente de publicação.</p></section></main>;
   if (checking) return <main className="setup-screen"><div className="loading-card">Carregando o CT Gestão…</div></main>;
-  if (!session) return <main className="setup-screen"><section className="login-card"><Brand/><p className="eyebrow">SEU CT, MAIS ORGANIZADO</p><h1>Bem-vindo de volta</h1><p className="muted">Entre com o e-mail e a senha do seu acesso autorizado.</p><form onSubmit={signIn}>
-    <label>E-mail<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="seu@email.com"/></label>
-    <label>Senha<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required placeholder="Sua senha"/></label>
+  if (!session) return <main className="setup-screen"><section className="login-card"><Brand/><p className="eyebrow">SEU CT, MAIS ORGANIZADO</p><h1>{firstAccess ? 'Primeiro acesso do proprietário' : 'Bem-vindo de volta'}</h1><p className="muted">{firstAccess ? 'Crie sua senha para ativar o acesso principal do CT.' : 'Entre com o e-mail e a senha do seu acesso autorizado.'}</p><form onSubmit={firstAccess ? createOwnerAccount : signIn}>
+    <label>E-mail<input type="email" autoComplete="username" value={firstAccess ? OWNER_BOOTSTRAP_EMAIL : email} onChange={e=>setEmail(e.target.value)} readOnly={firstAccess} required placeholder="seu@email.com"/></label>
+    <label>Senha<input type="password" autoComplete={firstAccess ? 'new-password' : 'current-password'} value={password} onChange={e=>setPassword(e.target.value)} required placeholder={firstAccess ? 'Crie uma senha (mínimo 8 caracteres)' : 'Sua senha'}/></label>
+    {firstAccess && <label>Confirme sua senha<input type="password" autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} required placeholder="Digite a senha novamente"/></label>}
     {error && <div className="alert error">{error}</div>}{notice && <div className="alert success">{notice}</div>}
-    <button className="primary full" disabled={busy}>{busy?'Entrando…':'Entrar no CT Gestão'}</button>
-    <button type="button" className="text-button" onClick={resetPassword} disabled={busy}>Esqueci minha senha</button>
-  </form><p className="security-note">Acesso restrito por convite. Não há cadastro público.</p></section></main>;
+    <button className="primary full" disabled={busy}>{busy ? (firstAccess ? 'Criando acesso…' : 'Entrando…') : (firstAccess ? 'Criar meu acesso de proprietário' : 'Entrar no CT Gestão')}</button>
+    {!firstAccess && <button type="button" className="text-button" onClick={resetPassword} disabled={busy}>Esqueci minha senha</button>}
+    <button type="button" className="text-button" onClick={()=>{setFirstAccess(!firstAccess);setPassword('');setConfirmPassword('');setError('');setNotice('');}} disabled={busy}>{firstAccess ? 'Voltar para entrar' : 'Primeiro acesso do proprietário'}</button>
+  </form><p className="security-note">Acesso restrito. O primeiro cadastro está limitado ao e-mail autorizado do proprietário.</p></section></main>;
 
   if (!membership) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Acesso ainda não vinculado</h1><p>Sua conta foi autenticada, mas ainda não possui um vínculo ativo com a organização CT Personal e Pilates. O acesso precisa ser associado ao perfil correto antes de abrir os dados.</p>{error && <div className="alert error">{error}</div>}<button className="secondary full" onClick={()=>void loadWorkspace()} disabled={refreshing}>{refreshing?'Verificando…':'Verificar novamente'}</button><button className="text-button" onClick={signOut}>Sair</button></section></main>;
 
