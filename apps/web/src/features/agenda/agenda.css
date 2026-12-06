@@ -22,3 +22,20 @@
 .agenda-student-suggestion span:last-child{color:#2869a8;font-size:11px;white-space:nowrap}
 .agenda-no-students{padding:10px 12px;margin:0;color:#71839b;font-size:12px;font-weight:500}
 .agenda-selected-student{margin:0;color:#176a37;font-size:12px;font-weight:700}
+
+.agenda-modality-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 10px;padding:7px;background:#fff;border:1px solid #dce5f0;border-radius:13px}
+.agenda-modality-tabs button{border:1px solid transparent;border-radius:9px;padding:10px 16px;background:#f3f7fc;color:#38536f;font-weight:800;cursor:pointer}
+.agenda-modality-tabs button.is-active.agenda-tab-pilates{background:#dff2ff;border-color:#9bd4f5;color:#145b88}
+.agenda-modality-tabs button.is-active.agenda-tab-musculacao{background:#153d68;border-color:#153d68;color:#fff}
+.agenda-modality-tabs>span{margin-left:auto;color:#7b8da2;font-size:11px}
+.agenda-professor-label{margin:16px 0 10px;padding:12px 14px;background:#fff;border:1px solid #dce5f0;border-radius:12px;color:#526b84;font-size:13px}
+.agenda-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 2px;color:#526b84;font-size:11px;font-weight:700}
+.agenda-legend span{display:flex;align-items:center;gap:6px}
+.agenda-legend i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.agenda-legend-pilates{background:#bde7ff;border:1px solid #83c9f0}
+.agenda-legend-musculacao{background:#173f6d;border:1px solid #173f6d}
+.agenda-student-chip--pilates{background:#e0f3ff;border-color:#a9dcf7;color:#14577f}
+.agenda-student-chip--musculacao{background:#173f6d;border-color:#173f6d;color:#fff}
+.agenda-student-chip--musculacao button{color:#d7e8f8}
+.agenda-conflict{display:grid;gap:5px;padding:13px 14px;margin:12px 0;background:#fff5e7;border:1px solid #f0c77f;border-radius:11px;color:#7a4b08;font-size:13px;line-height:1.45}
+.agenda-conflict b{font-size:13px}
