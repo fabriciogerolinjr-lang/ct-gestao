@@ -113,3 +113,19 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
 .footer-mark{background:linear-gradient(145deg,#344c64,#5c7084);overflow:hidden;padding:3px}
 .footer-mark img{width:100%;height:100%;object-fit:contain}
 @media(max-width:600px){.brand:not(.compact){padding:16px 18px;margin-bottom:22px}.brand-logo-full{max-height:145px;width:min(100%,290px)}.brand.compact{width:48px;height:48px;flex-basis:48px}.topbar .brand.compact{flex-basis:48px}}
+
+
+/* Cabeçalho com a marca completa em todas as áreas internas */
+.module-shell{padding-top:16px}
+.module-topbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:18px}
+.module-topbar .brand:not(.compact){margin:0;padding:18px 20px;min-height:150px;border-radius:22px;background:linear-gradient(145deg,#344c64,#5c7084)}
+.module-topbar .brand-logo-full{width:min(100%,430px);max-height:190px}
+.module-account{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:0 4px;color:#637b91;font-size:12px}
+.module-account .text-button{padding:8px 12px;border-radius:10px;background:#e8f2fa}
+@media(max-width:600px){
+ .module-shell{padding:10px 12px 30px}
+ .module-topbar{gap:8px;margin-bottom:14px}
+ .module-topbar .brand:not(.compact){min-height:120px;padding:14px 12px;border-radius:17px}
+ .module-topbar .brand-logo-full{width:min(100%,340px);max-height:145px}
+ .module-account{font-size:11px}
+}
