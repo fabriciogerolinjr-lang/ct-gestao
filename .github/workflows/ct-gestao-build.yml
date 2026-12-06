@@ -1,16 +1,25 @@
-name: CT Gestão build
+name: CT Gestão build and preview
+
 on:
   push:
     branches: [main]
-    paths: ['apps/web/**']
+    paths: ['apps/web/**', '.github/workflows/ct-gestao-build.yml']
   pull_request:
-    paths: ['apps/web/**']
+    paths: ['apps/web/**', '.github/workflows/ct-gestao-build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: apps/web
+    env:
+      VITE_SUPABASE_URL: https://ujuppxyzrcaxpuozqmbc.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oARZAxrJzDhp4LleiRQWyw_vD1Vf85v
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,3 +29,24 @@ jobs:
           cache-dependency-path: apps/web/package.json
       - run: npm install
       - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: apps/web/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
