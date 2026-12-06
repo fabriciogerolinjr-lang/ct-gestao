@@ -26,3 +26,16 @@
 @media(max-width:480px){.st-modality-options{gap:7px}.st-modality-option{min-height:86px;padding:9px 4px}.st-modality-option b{font-size:12px}}
 
 .st-schedule-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:8px 10px;background:#f4f8fd;border:1px solid #e2eaf4;border-radius:9px}.st-schedule-summary small{font-size:9px;letter-spacing:.06em;font-weight:800;color:#71839a}.st-schedule-summary span{font-size:11px;color:#315477;font-weight:600;line-height:1.4}
+
+.st-training-schedule{border:1px solid #d8e4f2;border-radius:14px;padding:14px;margin:4px 0 10px;min-width:0}
+.st-training-schedule legend{padding:0 6px;font-size:14px;font-weight:800;color:#173b66}
+.st-training-schedule>p{margin:0 0 12px;color:#71839a;font-size:12px;font-weight:500;line-height:1.45}
+.st-training-days{display:grid;gap:9px}
+.st-training-day{padding:10px;border:1px solid #e3ebf4;border-radius:11px;background:#fbfdff}
+.st-training-day>b{display:block;margin-bottom:8px;color:#294663;font-size:12px}
+.st-training-day>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.st-training-day label{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:4px!important;padding:7px 3px;border:1px solid #dce5f0;border-radius:8px;background:#fff;font-size:11px!important;font-weight:600!important;color:#315477!important}
+.st-training-day input{width:15px!important;min-height:15px!important;height:15px;padding:0;margin:0;accent-color:#2375d8}
+.st-training-day label:has(input:checked){background:#edf5ff;border-color:#7eb2ec;color:#145ca8!important}
+.st-training-schedule>small{display:block;margin-top:10px;color:#2869a8;font-size:11px;font-weight:800}
+@media(max-width:480px){.st-training-day>div{grid-template-columns:repeat(3,minmax(0,1fr))}.st-training-day label{padding:8px 2px}}
