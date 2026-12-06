@@ -32,21 +32,52 @@ Registrar valor, unidade, data e, quando aplicável, lado direito/esquerdo:
 - Estatura (cm ou m).
 - IMC calculado automaticamente a partir de peso e estatura, identificado como indicador de triagem e não como avaliação isolada da composição corporal.
 - Circunferências: pescoço, tórax, cintura, abdômen, quadril, braço relaxado, braço contraído, antebraço, coxa e panturrilha.
-- Dobras cutâneas por protocolo, com pontos anatômicos configuráveis e valores em milímetros.
+- Dobras cutâneas em milímetros, com protocolo identificado. O protocolo padrão de composição corporal será **Jackson & Pollock — 7 dobras cutâneas**.
 - Campos adicionais de medidas configuráveis pela organização, sem alterar avaliações já salvas.
 
-### 3. Composição corporal
-- Percentual de gordura corporal.
+### 3. Composição corporal — Jackson & Pollock 7 dobras
+O sistema deve oferecer Jackson & Pollock de 7 dobras como protocolo padrão para estimar densidade corporal e percentual de gordura.
+
+**Pontos anatômicos (todos em mm):**
+1. Peitoral (tórax/peito).
+2. Axilar média.
+3. Tríceps.
+4. Subescapular.
+5. Abdômen.
+6. Supra-ilíaca.
+7. Coxa.
+
+**Dados necessários:** sexo utilizado pela equação, idade em anos completos na data da avaliação e soma das sete dobras em milímetros. O formulário deve armazenar cada dobra individualmente, calcular e exibir a soma automaticamente e validar que as sete medidas foram preenchidas antes de calcular.
+
+**Equações de densidade corporal:**
+- Homens: Densidade = 1,112 − (0,00043499 × soma7) + (0,00000055 × soma7²) − (0,00028826 × idade).
+- Mulheres: Densidade = 1,097 − (0,00046971 × soma7) + (0,00000056 × soma7²) − (0,00012828 × idade).
+
+Converter densidade corporal em percentual de gordura pela equação de Siri:
+- Percentual de gordura = (495 ÷ densidade corporal) − 450.
+
+O sistema deve mostrar a soma das dobras, densidade estimada, percentual de gordura estimado, massa gorda (kg) e massa livre de gordura (kg), quando houver peso informado. Identificar claramente o resultado como estimativa derivada do protocolo, não como medição direta.
+
+**Regras de implementação e transparência:**
+- Registrar versão/nome da equação, protocolo, sexo informado para seleção da equação, idade na data da avaliação, valores das sete dobras, soma, densidade calculada, equação de conversão e resultado final.
+- Não calcular se faltar qualquer dobra, idade, sexo para seleção da equação ou se houver valores inválidos.
+- Não substituir silenciosamente uma equação ou protocolo. Resultados antigos devem preservar os valores e a versão do cálculo usados na época.
+- Permitir que o profissional registre outro método, mas identificá-lo separadamente; não misturar nem comparar diretamente métodos diferentes como se fossem equivalentes.
+- Disponibilizar campo para observações sobre técnica, adipômetro, avaliador e condições da coleta.
+- A escolha da equação deve ser transparente ao profissional; não inferir sexo nem selecionar equação automaticamente com base em nome ou aparência.
+
+### 4. Outros indicadores de composição corporal
+- Percentual de gordura corporal por outros métodos, quando selecionados.
 - Massa gorda (kg).
 - Massa livre de gordura/massa magra (kg).
 - Massa muscular, quando o método utilizado fornecer essa estimativa.
 - Água corporal e outros indicadores apenas quando disponíveis no equipamento/método.
-- Método de avaliação obrigatório: bioimpedância, dobras cutâneas/protocolo, equipamento ou outro método identificado.
+- Método de avaliação obrigatório: Jackson & Pollock 7 dobras, bioimpedância, outro protocolo de dobras, equipamento ou método identificado.
 - Registrar equipamento, protocolo, data e condições relevantes da medição quando disponíveis.
 - Identificar claramente valores estimados e o método de obtenção; não misturar resultados de métodos diferentes como se fossem diretamente equivalentes.
 - Permitir inserir manualmente os resultados de equipamentos externos, sem presumir integração automática.
 
-### 4. Testes físicos e funcionais
+### 5. Testes físicos e funcionais
 Permitir registrar testes por categoria, com nome, protocolo, resultado, unidade, observações e data. Categorias iniciais:
 - Força: testes de força máxima ou submáxima e dinamometria, quando disponíveis.
 - Resistência muscular: por exemplo, repetições em tempo ou protocolo padronizado escolhido pelo profissional.
@@ -58,13 +89,13 @@ Permitir registrar testes por categoria, com nome, protocolo, resultado, unidade
 
 Os testes devem ser configuráveis, sem impor um protocolo universal. Para cada resultado, armazenar o protocolo/variante, unidade, condições e observações suficientes para permitir comparação justa em reavaliações. Não atribuir diagnóstico médico nem prescrever classificação clínica automática.
 
-### 5. Avaliação postural e observação funcional
+### 6. Avaliação postural e observação funcional
 - Observações posturais e de movimento.
 - Mobilidade, limitações percebidas, assimetrias e compensações observadas.
 - Campo de dor/desconforto relatado pelo aluno, se necessário, com descrição contextual e sem inferir diagnóstico.
 - Fotos ou anexos somente se a organização habilitar esse recurso, houver finalidade clara e consentimento apropriado; controlar acesso e retenção.
 
-### 6. Análise qualitativa e plano de ação
+### 7. Análise qualitativa e plano de ação
 - Pontos positivos e evolução observada.
 - Dificuldades e pontos de atenção.
 - Recomendações do professor.
@@ -75,13 +106,13 @@ Os testes devem ser configuráveis, sem impor um protocolo universal. Para cada 
 ## Histórico, comparações e relatórios
 - Exibir avaliações em ordem cronológica e permitir consultar cada avaliação completa.
 - Comparar avaliações lado a lado, mostrando variação absoluta e percentual quando o cálculo fizer sentido.
-- Gráficos de evolução para peso, circunferências, composição corporal e resultados dos testes, respeitando unidades e protocolos.
-- Alertar quando protocolos ou métodos forem diferentes e a comparação direta não for adequada.
+- Gráficos de evolução para peso, circunferências, soma das sete dobras, percentual de gordura estimado pelo Jackson & Pollock e resultados dos testes, respeitando unidades e protocolos.
+- Alertar quando protocolos, equações ou métodos forem diferentes e a comparação direta não for adequada.
 - Gerar relatório imprimível/compartilhável com dados selecionados pelo profissional e controle de acesso.
 - Preservar autoria, data de criação e atualização e histórico de alterações; não sobrescrever silenciosamente avaliações anteriores.
 
 ## Formulário e usabilidade mobile
-- Organizar o formulário em etapas/seções curtas: Identificação, Medidas, Composição corporal, Testes, Observações e Resumo.
+- Organizar o formulário em etapas/seções curtas: Identificação, Medidas, Jackson & Pollock 7 dobras, Outros métodos, Testes, Observações e Resumo.
 - Permitir salvar rascunho e continuar depois.
 - Campos numéricos com unidades visíveis, validação e teclado numérico em celular.
 - Permitir adicionar/remover testes e medidas configuráveis.
@@ -100,9 +131,9 @@ Os testes devem ser configuráveis, sem impor um protocolo universal. Para cada 
 ## Critérios de aceite
 1. A opção Avaliações está disponível na área de Professores.
 2. Professor consegue selecionar somente alunos autorizados.
-3. É possível criar avaliação inicial e reavaliações completas com medidas, composição corporal, testes físicos e seção qualitativa.
-4. IMC e cálculos derivados são identificados e calculados de forma consistente, sem substituir a interpretação profissional.
-5. Métodos, unidades e protocolos ficam registrados junto aos resultados.
+3. É possível criar avaliação inicial e reavaliações completas com medidas, Jackson & Pollock 7 dobras, composição corporal, testes físicos e seção qualitativa.
+4. O cálculo de Jackson & Pollock utiliza as sete dobras, idade e equação correspondente selecionada de forma explícita, com conversão de Siri e apresentação transparente dos resultados.
+5. Métodos, unidades, protocolos e versão das equações ficam registrados junto aos resultados.
 6. Professor consegue consultar histórico e comparar resultados de forma contextualizada.
 7. Rascunhos e dados digitados são preservados em erros e interrupções recuperáveis.
 8. Um professor não consegue acessar dados de outro professor alterando URL ou chamada de API.
