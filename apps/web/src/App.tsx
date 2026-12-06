@@ -146,7 +146,7 @@ export default function App() {
 
   const moduleHeader = (content: ReactNode) => <main className="app-shell module-shell"><header className="module-topbar"><div className="module-account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header>{content}</main>;
 
-  if (page === 'students' || page === 'newStudent') return moduleHeader(<Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} userId={session.user.id} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>);
+  if (page === 'students' || page === 'newStudent') return moduleHeader(<Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} userRole={membership.role} professorId={professorId} professorModality={professorModality} userId={session.user.id} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>);
 
   if (page === 'team') return moduleHeader(<Team supabase={supabase!} organizationId={membership.organization_id} userId={session.user.id} onBack={()=>setPage('home')}/>);
 
