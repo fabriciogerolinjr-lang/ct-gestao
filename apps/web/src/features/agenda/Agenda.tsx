@@ -1,33 +1,30 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import './agenda.css';
-
-const weekdays = ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'];
-const times = ['06:00', '07:00', '08:00', '09:00', '10:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
-
-export default function Agenda({ onBack }: { onBack: () => void }) {
-  return <main className="agenda-shell">
-    <header className="agenda-header">
-      <button className="agenda-back" onClick={onBack}>← Voltar</button>
-      <p className="eyebrow">CT GESTÃO</p>
-      <h1>Agenda</h1>
-      <p className="agenda-subtitle">Horários de funcionamento das aulas</p>
-    </header>
-    <section className="agenda-summary">
-      <div><strong>06h às 11h</strong><span>Período da manhã</span></div>
-      <div><strong>15h às 21h</strong><span>Período da tarde e noite</span></div>
-      <div><strong>11 horários</strong><span>De 60 minutos por dia</span></div>
-    </section>
-    <section className="agenda-day-list">
-      {weekdays.map(day => <article className="agenda-day" key={day}>
-        <h2>{day}</h2>
-        <div className="agenda-slots">
-          {times.map((time, index) => <div className="agenda-slot" key={time}>
-            <strong>{time}</strong>
-            <span>até {index === times.length - 1 ? '21:00' : index === 4 ? '11:00' : `${String(Number(time.slice(0,2))+1).padStart(2,'0')}:00`}</span>
-            <small>Disponível</small>
-          </div>)}
-        </div>
-      </article>)}
-    </section>
-    <p className="agenda-note">Intervalo sem aulas: das 11h às 15h. Cada horário representa uma aula de 1 hora.</p>
-  </main>;
+type Student = { id: string; full_name: string; status: string };
+type Schedule = { id: string; student_id: string; weekday: number; starts_at: string };
+type Props = { supabase: SupabaseClient; organizationId: string; userId: string; students: Student[]; onBack: () => void };
+const weekdays = [{id:1,label:'Segunda-feira'},{id:2,label:'Terça-feira'},{id:3,label:'Quarta-feira'},{id:4,label:'Quinta-feira'},{id:5,label:'Sexta-feira'}];
+const times = ['06:00','07:00','08:00','09:00','10:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+const clock = (s:string) => s.slice(0,5);
+export default function Agenda({supabase,organizationId,userId,students,onBack}:Props) {
+ const [schedules,setSchedules]=useState<Schedule[]>([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [slot,setSlot]=useState<{weekday:number;time:string}|null>(null),[studentId,setStudentId]=useState(''),[days,setDays]=useState<number[]>([]),[search,setSearch]=useState('');
+ const activeStudents=useMemo(()=>students.filter(s=>s.status==='active').sort((a,b)=>a.full_name.localeCompare(b.full_name,'pt-BR')),[students]);
+ const filteredStudents=useMemo(()=>activeStudents.filter(s=>s.full_name.toLowerCase().includes(search.toLowerCase())),[activeStudents,search]);
+ async function loadSchedules(){setLoading(true);setError('');const {data,error:loadError}=await supabase.from('recurring_student_schedules').select('id, student_id, weekday, starts_at').eq('organization_id',organizationId).order('weekday').order('starts_at');if(loadError)setError('Não foi possível carregar os horários. '+loadError.message);else setSchedules((data||[]) as Schedule[]);setLoading(false);}
+ useEffect(()=>{void loadSchedules();},[organizationId]);
+ function openSlot(weekday:number,time:string){setSlot({weekday,time});setDays([weekday]);setStudentId('');setSearch('');setError('');setNotice('');}
+ function toggleDay(day:number){setDays(current=>current.includes(day)?current.filter(d=>d!==day):[...current,day].sort((a,b)=>a-b));}
+ async function saveSchedule(){if(!slot||!studentId||days.length===0){setError('Selecione um aluno e pelo menos um dia da semana.');return;}const existing=new Set(schedules.filter(s=>s.student_id===studentId&&clock(s.starts_at)===slot.time).map(s=>s.weekday));const rows=days.filter(day=>!existing.has(day)).map(weekday=>({organization_id:organizationId,student_id:studentId,weekday,starts_at:slot.time,created_by:userId}));if(rows.length===0){setError('Esse aluno já está cadastrado nesse horário nos dias selecionados.');return;}setBusy(true);setError('');const {error:saveError}=await supabase.from('recurring_student_schedules').insert(rows);if(saveError)setError('Não foi possível salvar. '+saveError.message);else{await loadSchedules();setSlot(null);setNotice('Aluno adicionado à agenda com sucesso.');}setBusy(false);}
+ async function removeSchedule(id:string){if(!window.confirm('Remover este aluno deste horário fixo?'))return;const {error:removeError}=await supabase.from('recurring_student_schedules').delete().eq('id',id).eq('organization_id',organizationId);if(removeError)setError('Não foi possível remover o aluno. '+removeError.message);else setSchedules(current=>current.filter(s=>s.id!==id));}
+ const studentName=(id:string)=>students.find(s=>s.id===id)?.full_name||'Aluno';
+ return <main className="agenda-shell">
+  <header className="agenda-header"><button className="agenda-back" onClick={onBack}>← Voltar</button><p className="eyebrow">CT GESTÃO</p><h1>Agenda semanal</h1><p className="agenda-subtitle">Toque em um horário para incluir um aluno fixo na semana</p></header>
+  <section className="agenda-summary"><div><strong>06h às 11h</strong><span>Período da manhã</span></div><div><strong>15h às 21h</strong><span>Período da tarde e noite</span></div><div><strong>11 horários</strong><span>Aulas de 60 minutos</span></div></section>
+  {notice&&<div className="agenda-success">{notice}</div>}{error&&!slot&&<div className="agenda-error">{error}</div>}
+  {loading?<div className="agenda-loading">Carregando agenda…</div>:<section className="agenda-day-list">{weekdays.map(day=><article className="agenda-day" key={day.id}><h2>{day.label}</h2><div className="agenda-time-list">{times.map((time,index)=>{const assigned=schedules.filter(s=>s.weekday===day.id&&clock(s.starts_at)===time);const end=index===4?'11:00':index===10?'21:00':String(Number(time.slice(0,2))+1).padStart(2,'0')+':00';return <div className="agenda-time-row" key={time}><div className="agenda-time-label"><strong>{time}</strong><span>{end}</span></div><div className="agenda-assigned">{assigned.map(item=><div className="agenda-student-chip" key={item.id}><span>{studentName(item.student_id)}</span><button aria-label={'Remover '+studentName(item.student_id)} onClick={()=>void removeSchedule(item.id)}>×</button></div>)}<button className="agenda-add-student" onClick={()=>openSlot(day.id,time)}><span>＋</span>{assigned.length?'Adicionar aluno':'Adicionar aluno neste horário'}</button></div></div>;})}</div></article>)}</section>}
+  <p className="agenda-note">Intervalo sem aulas: das 11h às 15h. Os alunos cadastrados aqui ficam vinculados a esses dias e horários toda semana. Para um aluno que treina segunda e quarta às 6h, selecione os dois dias no cadastro.</p>
+  {slot&&<div className="agenda-modal-backdrop" onClick={()=>setSlot(null)}><section className="agenda-modal" onClick={e=>e.stopPropagation()}><div className="agenda-modal-head"><div><p className="eyebrow">HORÁRIO FIXO</p><h2>{slot.time}</h2></div><button onClick={()=>setSlot(null)} aria-label="Fechar">×</button></div><p className="agenda-modal-hint">Escolha o aluno e marque todos os dias em que ele treina neste horário.</p><label className="agenda-field">Aluno<input value={search} onChange={e=>{setSearch(e.target.value);setStudentId('');}} placeholder="Buscar aluno pelo nome"/><select value={studentId} onChange={e=>setStudentId(e.target.value)}><option value="">Selecione um aluno</option>{filteredStudents.map(s=><option value={s.id} key={s.id}>{s.full_name}</option>)}</select></label><div className="agenda-field"><span>Dias da semana</span><div className="agenda-day-checks">{weekdays.map(day=><label key={day.id}><input type="checkbox" checked={days.includes(day.id)} onChange={()=>toggleDay(day.id)}/><span>{day.label.replace('-feira','')}</span></label>)}</div></div>{error&&<div className="agenda-error">{error}</div>}<button className="agenda-save" disabled={busy||!studentId||days.length===0} onClick={()=>void saveSchedule()}>{busy?'Salvando…':'Adicionar aluno à agenda'}</button></section></div>}
+ </main>;
 }
