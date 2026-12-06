@@ -8,7 +8,7 @@ import { supabase, supabaseReady } from './lib/supabaseClient';
 const OWNER_BOOTSTRAP_EMAIL = 'fabriciogerolinjr@gmail.com';
 
 type Membership = { organization_id: string; role: string; status: string; organizations?: { name: string; slug: string }[] | null };
-type Student = { id: string; full_name: string; birth_date?: string | null; assigned_professor_id?: string | null };
+type Student = { id: string; full_name: string; birth_date?: string | null; assigned_professor_id?: string | null; phone?: string | null; email?: string | null; status: string; notes?: string | null };
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -51,7 +51,7 @@ export default function App() {
         .eq('professor_user_id', session.user.id).maybeSingle();
       setProfessorId(professor?.id || '');
       const { data: people, error: peopleError } = await supabase.from('students')
-        .select('id, full_name, birth_date, assigned_professor_id')
+        .select('id, full_name, birth_date, assigned_professor_id, phone, email, status, notes')
         .eq('organization_id', active.organization_id).eq('status', 'active')
         .order('full_name');
       if (peopleError) throw peopleError;
