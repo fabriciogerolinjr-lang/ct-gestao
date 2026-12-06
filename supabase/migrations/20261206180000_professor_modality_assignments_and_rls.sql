@@ -29,6 +29,42 @@ create table if not exists public.student_professor_assignments (
     unique (organization_id, student_id, modality)
 );
 
+
+create or replace function private.validate_student_professor_assignment()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_student_modality text;
+  v_professor_modality text;
+begin
+  select s.modality into v_student_modality
+  from public.students s
+  where s.id = new.student_id and s.organization_id = new.organization_id;
+
+  select ps.modality into v_professor_modality
+  from public.professor_settings ps
+  where ps.id = new.professor_id
+    and ps.organization_id = new.organization_id
+    and ps.active = true;
+
+  if v_professor_modality is null or v_professor_modality <> new.modality then
+    raise exception 'Professor modality does not match assignment modality';
+  end if;
+  if v_student_modality is null or v_student_modality not in (new.modality, 'ambos') then
+    raise exception 'Student modality does not match assignment modality';
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists validate_student_professor_assignment on public.student_professor_assignments;
+create trigger validate_student_professor_assignment
+before insert or update on public.student_professor_assignments
+for each row execute function private.validate_student_professor_assignment();
+
 create index if not exists student_professor_assignments_professor_idx
   on public.student_professor_assignments (organization_id, professor_id);
 
@@ -57,6 +93,7 @@ as $$
       and a.student_id = p_student_id
       and ps.professor_user_id = (select auth.uid())
       and ps.active = true
+      and ps.modality = a.modality
       and (p_modality is null or a.modality = p_modality)
       and private.has_org_role(p_organization_id, array['professor'])
   );
@@ -79,30 +116,6 @@ create policy students_professor_read_assigned
   on public.students for select
   using (
     private.is_student_assigned_to_current_professor(organization_id, id)
-    or (assigned_professor_id is not null and exists (
-      select 1 from public.professor_settings ps
-      where ps.id = students.assigned_professor_id
-        and ps.organization_id = students.organization_id
-        and ps.professor_user_id = (select auth.uid())
-        and ps.active = true
-    ))
-  );
-
-drop policy if exists students_professor_update_assigned on public.students;
-create policy students_professor_update_assigned
-  on public.students for update
-  using (
-    private.is_student_assigned_to_current_professor(organization_id, id, modality)
-    or (assigned_professor_id is not null and exists (
-      select 1 from public.professor_settings ps
-      where ps.id = students.assigned_professor_id
-        and ps.organization_id = students.organization_id
-        and ps.professor_user_id = (select auth.uid())
-        and ps.active = true
-    ))
-  )
-  with check (
-    private.is_student_assigned_to_current_professor(organization_id, id, modality)
     or (assigned_professor_id is not null and exists (
       select 1 from public.professor_settings ps
       where ps.id = students.assigned_professor_id
