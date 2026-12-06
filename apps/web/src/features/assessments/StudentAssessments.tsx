@@ -62,7 +62,8 @@ export default function StudentAssessments({supabase,organizationId,professorId,
   const [error,setError] = useState("");
   const [saved,setSaved] = useState<any>(null);
   const [history,setHistory] = useState<any[]>([]);
-  const selected = students.find(s=>s.id===studentId);\n  useEffect(()=>{ if(!selected?.birth_date || !date) return; const born=new Date(selected.birth_date+'T12:00:00'); const at=new Date(date+'T12:00:00'); let years=at.getFullYear()-born.getFullYear(); const before=at.getMonth()<born.getMonth() || (at.getMonth()===born.getMonth() && at.getDate()<born.getDate()); if(before) years--; if(years>=0) setAge(String(years)); },[selected?.birth_date,date]);
+  const selected = students.find(s=>s.id===studentId);
+  useEffect(()=>{ if(!selected?.birth_date || !date) return; const born=new Date(selected.birth_date+'T12:00:00'); const at=new Date(date+'T12:00:00'); let years=at.getFullYear()-born.getFullYear(); const before=at.getMonth()<born.getMonth() || (at.getMonth()===born.getMonth() && at.getDate()<born.getDate()); if(before) years--; if(years>=0) setAge(String(years)); },[selected?.birth_date,date]);
   const computed = useMemo(()=>{
     const w=num(weight), h=num(height);
     const bmi = w && h ? calculateBmi(w,h) : undefined;
