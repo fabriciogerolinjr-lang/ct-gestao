@@ -129,3 +129,30 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
  .module-topbar .brand-logo-full{width:min(100%,340px);max-height:145px}
  .module-account{font-size:11px}
 }
+
+
+/* Página inicial — apresentação institucional CT */
+.welcome{display:grid;grid-template-columns:minmax(190px,245px) minmax(0,1fr) auto;align-items:center;gap:28px;min-height:230px;padding:28px 30px;background:radial-gradient(circle at 85% 20%,#1688ca55,transparent 34%),linear-gradient(115deg,#071d35 0%,#103d68 58%,#0b5e95 100%);border:1px solid #ffffff16;box-shadow:0 18px 38px #08274624}
+.welcome:after{content:"";position:absolute;right:10%;bottom:-125px;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}
+.welcome-brand{position:relative;z-index:1;display:grid;place-items:center;min-height:145px;padding:15px;border:1px solid #ffffff25;border-radius:20px;background:#ffffff0b;backdrop-filter:blur(8px)}
+.welcome-brand img{display:block;width:100%;max-width:225px;height:auto;max-height:132px;object-fit:contain}
+.welcome-copy{position:relative;z-index:1}
+.welcome .eyebrow{color:#9bdcff}
+.welcome h1{color:#fff;font-size:clamp(27px,3.5vw,39px);line-height:1.12}
+.welcome h1 span{color:#76d0ff}
+.welcome p:last-child{color:#d0e4f4;max-width:470px;line-height:1.6}
+.welcome .role-chip{align-self:start;background:#ffffff16;color:#fff;border-color:#ffffff35;backdrop-filter:blur(8px)}
+.welcome .role-dot{background:#7de0b0;box-shadow:0 0 0 3px #7de0b022}
+.home-overview{margin:30px 0 0}
+.overview-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.overview-heading .eyebrow{margin:0 0 5px}
+.overview-heading>span{font-size:10px;color:#8a9db0}
+.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.overview-card{display:flex;align-items:center;gap:14px;min-height:94px;padding:18px 20px;border:1px solid #dce8f1;border-radius:18px;background:linear-gradient(145deg,#fff,#f8fcff);box-shadow:0 8px 22px #17395d09}
+.overview-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#e4f4fd;color:#087dcc;font-size:22px}
+.overview-card strong,.overview-card small{display:block}
+.overview-card strong{font-size:25px;line-height:1.1;letter-spacing:-.04em;color:#102f50}
+.overview-card small{margin-top:5px;font-size:11px;color:#748ba1}
+.modules-heading{margin-top:34px}
+@media(max-width:760px){.welcome{grid-template-columns:120px minmax(0,1fr);gap:15px;padding:20px;min-height:0}.welcome-brand{min-height:110px;padding:9px;border-radius:15px}.welcome-brand img{max-height:92px}.welcome-copy{grid-column:2}.welcome h1{font-size:27px}.welcome p:last-child{font-size:12px}.welcome .role-chip{grid-column:1/-1;justify-self:start}.overview-grid{gap:9px}.overview-card{min-height:90px;padding:13px 11px;gap:9px}.overview-icon{width:34px;height:34px;flex-basis:34px;border-radius:11px;font-size:18px}.overview-card strong{font-size:22px}.overview-card small{font-size:10px;line-height:1.35}}
+@media(max-width:420px){.welcome{grid-template-columns:1fr;gap:13px}.welcome-brand{width:100%;min-height:100px}.welcome-brand img{max-height:90px;width:min(100%,210px)}.welcome-copy{grid-column:1}.welcome .role-chip{grid-column:1}.overview-grid{grid-template-columns:1fr}.overview-card{min-height:76px}.overview-card strong{font-size:23px}}
