@@ -127,7 +127,7 @@ export default function App() {
 
   if (page === 'students' || page === 'newStudent') return <Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} userId={session.user.id} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>;
 
-  if (page === 'agenda') return <Agenda onBack={()=>setPage('home')}/>;
+  if (page === 'agenda') return <Agenda supabase={supabase!} organizationId={membership.organization_id} userId={session.user.id} students={students} onBack={()=>setPage('home')}/>;
 
   if (page === 'assessments') return <StudentAssessments supabase={supabase!} organizationId={membership.organization_id} professorId={professorId} userId={session.user.id} students={['owner','admin'].includes(membership.role) ? students : students.filter(s=>Boolean(s.assigned_professor_id))} onBack={()=>setPage('home')}/>;
 
