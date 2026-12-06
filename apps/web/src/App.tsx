@@ -19,6 +19,7 @@ export default function App() {
   const [students, setStudents] = useState<Student[]>([]);
   const [page, setPage] = useState<'home' | 'assessments'>('home');
   const [refreshing, setRefreshing] = useState(false);
+  const canAssess = ['owner','admin','professor'].includes(membership?.role || '');
 
   useEffect(() => {
     if (!supabase) { setChecking(false); return; }
@@ -99,7 +100,7 @@ export default function App() {
   return <main className="app-shell"><header className="topbar"><Brand compact/><div className="account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header><section className="welcome"><div><p className="eyebrow">PAINEL DO CT</p><h1>Olá, seja bem-vindo.</h1><p>Seu centro de gestão começa aqui.</p></div><div className="role-chip">{roleName}</div></section>
     <section className="workspace-card"><div><span className="muted">Organização</span><h2>{orgName}</h2><p className="muted">Área segura conectada ao Supabase</p></div><button className="icon-button" onClick={()=>void loadWorkspace()} disabled={refreshing} aria-label="Atualizar"><span className={refreshing?'spin':''}>↻</span></button></section>
     {error && <div className="alert error">{error}</div>}
-    <h2 className="section-title">Módulos</h2><div className="module-grid"><button className="module-card" onClick={()=>setPage('assessments')}><span className="module-icon">◉</span><strong>Avaliações físicas</strong><small>Medidas, testes e evolução</small><span className="module-arrow">›</span></button><div className="module-card disabled"><span className="module-icon">▦</span><strong>Agenda</strong><small>Em preparação</small></div><div className="module-card disabled"><span className="module-icon">♙</span><strong>Alunos</strong><small>Em preparação</small></div><div className="module-card disabled"><span className="module-icon">▤</span><strong>Financeiro</strong><small>Em preparação</small></div></div>
+    <h2 className="section-title">Módulos</h2><div className="module-grid">{canAssess && <button className="module-card" onClick={()=>setPage('assessments')}><span className="module-icon">◉</span><strong>Avaliações físicas</strong><small>Medidas, testes e evolução</small><span className="module-arrow">›</span></button>}{!canAssess && <div className="module-card disabled"><strong>Avaliações físicas</strong><small>Acesso restrito ao professor e à gestão</small></div>}<div className="module-card disabled"><span className="module-icon">▦</span><strong>Agenda</strong><small>Em preparação</small></div><div className="module-card disabled"><span className="module-icon">♙</span><strong>Alunos</strong><small>Em preparação</small></div><div className="module-card disabled"><span className="module-icon">▤</span><strong>Financeiro</strong><small>Em preparação</small></div></div>
     <p className="footer-note">CT Gestão · Uma experiência única para toda a equipe.</p>
   </main>;
 }
