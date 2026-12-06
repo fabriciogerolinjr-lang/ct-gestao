@@ -1,6 +1,7 @@
 -- Assign each professor to one modality and each student to a professor per modality.
 alter table public.professor_settings
   add column if not exists modality text;
+alter table public.professor_settings add column if not exists email text;
 
 alter table public.professor_settings
   add constraint professor_settings_modality_check
