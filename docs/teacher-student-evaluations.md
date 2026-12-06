@@ -140,3 +140,12 @@ Os testes devem ser configuráveis, sem impor um protocolo universal. Para cada 
 9. Owner/admin consegue consultar dados conforme permissões e finalidade.
 10. RLS, isolamento por organização e acesso a anexos são testados antes de usar dados reais.
 11. O formulário é responsivo e segue a identidade visual CT aprovada.
+
+
+## Evolução futura do módulo
+- Esta é a primeira versão do escopo, não uma lista fechada de funcionalidades.
+- A arquitetura deve permitir acrescentar novos campos, medidas, protocolos, testes, relatórios e seções sem reconstruir o módulo inteiro.
+- Medidas e testes configuráveis devem usar definições versionadas por organização, preservando os dados e a interpretação das avaliações antigas.
+- Novos protocolos e equações devem ser adicionados como versões identificadas, sem recalcular ou alterar automaticamente resultados históricos.
+- Cada nova funcionalidade futura deve passar por definição de requisitos, validação de segurança e apresentação visual ao proprietário antes de ser aplicada/publicada.
+- Não presumir nem implementar agora funcionalidades futuras que ainda não foram solicitadas; manter o módulo preparado para expansão.
