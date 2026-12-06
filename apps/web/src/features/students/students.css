@@ -39,3 +39,13 @@
 .st-training-day label:has(input:checked){background:#edf5ff;border-color:#7eb2ec;color:#145ca8!important}
 .st-training-schedule>small{display:block;margin-top:10px;color:#2869a8;font-size:11px;font-weight:800}
 @media(max-width:480px){.st-training-day>div{grid-template-columns:repeat(3,minmax(0,1fr))}.st-training-day label{padding:8px 2px}}
+
+/* Dias recolhíveis no cadastro, seguindo o padrão da agenda */
+.st-training-day{padding:0;overflow:hidden}
+.st-training-day-toggle{width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:0;background:#f7faff;color:#294663;text-align:left;cursor:pointer}
+.st-training-day-toggle>span{display:flex;flex-direction:column;gap:3px}
+.st-training-day-toggle b{font-size:13px}
+.st-training-day-toggle small{font-size:11px;font-weight:500;color:#71839a}
+.st-training-day-toggle>strong{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#eaf2fc;color:#2368b2;font-size:20px;line-height:1}
+.st-training-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;border-top:1px solid #e3ebf4;background:#fff}
+@media(max-width:480px){.st-training-times{grid-template-columns:repeat(3,minmax(0,1fr))}}
