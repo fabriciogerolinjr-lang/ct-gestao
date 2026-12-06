@@ -40,7 +40,7 @@ function explain(key:string, value:number|undefined, unit:string) {
 }
 
 type ChartPoint = {label:string;value:number};
-function TrendChart({title,unit,points,color,description}:{title:string;unit:string;points:ChartPoint[];color:string;description:string}) {
+function TrendChart({title,unit,points,color,description}:{title:string;unit:string;points:ChartPoint[];color:string;description?:string}) {
  const valid=points.filter(p=>Number.isFinite(p.value));
  if(!valid.length)return <article className="ct-chart"><h3>{title}</h3><p className="ct-help">Sem dados suficientes para este gráfico.</p></article>;
  const min=Math.min(...valid.map(p=>p.value)),max=Math.max(...valid.map(p=>p.value));
@@ -49,7 +49,7 @@ function TrendChart({title,unit,points,color,description}:{title:string;unit:str
  const x=(i:number)=>valid.length===1?160:22+i*276/(valid.length-1);
  const y=(v:number)=>116-(v-low)/(high-low)*88;
  const path=valid.map((p,i)=>(i?"L":"M")+x(i)+","+y(p.value)).join(" ");
- return <article className="ct-chart"><div className="ct-chart__head"><h3>{title}</h3><span>{valid.length} avaliações</span></div><svg viewBox="0 0 320 150" role="img" aria-label={title+" ao longo das avaliações"}><line x1="18" y1="28" x2="302" y2="28" stroke="#e4ebf4"/><line x1="18" y1="72" x2="302" y2="72" stroke="#e4ebf4"/><line x1="18" y1="116" x2="302" y2="116" stroke="#e4ebf4"/><path d={path} fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>{valid.map((p,i)=><g key={i}><circle cx={x(i)} cy={y(p.value)} r="5" fill={color} stroke="white" strokeWidth="2"/><text x={x(i)} y={Math.max(12,y(p.value)-11)} textAnchor="middle" fontSize="9" fontWeight="700" fill="#19395f">{p.value.toLocaleString("pt-BR",{maximumFractionDigits:1})}</text><text x={x(i)} y="139" textAnchor="middle" fontSize="8" fill="#71839b">{p.label}</text></g>)}</svg><p>{description}</p><small>Valores em {unit}</small></article>;
+ return <article className="ct-chart"><div className="ct-chart__head"><h3>{title}</h3><span>{valid.length} avaliações</span></div><svg viewBox="0 0 320 150" role="img" aria-label={title+" ao longo das avaliações"}><line x1="18" y1="28" x2="302" y2="28" stroke="#e4ebf4"/><line x1="18" y1="72" x2="302" y2="72" stroke="#e4ebf4"/><line x1="18" y1="116" x2="302" y2="116" stroke="#e4ebf4"/><path d={path} fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>{valid.map((p,i)=><g key={i}><circle cx={x(i)} cy={y(p.value)} r="5" fill={color} stroke="white" strokeWidth="2"/><text x={x(i)} y={Math.max(12,y(p.value)-11)} textAnchor="middle" fontSize="9" fontWeight="700" fill="#19395f">{p.value.toLocaleString("pt-BR",{maximumFractionDigits:1})}</text><text x={x(i)} y="139" textAnchor="middle" fontSize="8" fill="#71839b">{p.label}</text></g>)}</svg>{description&&<p>{description}</p>}<small>Valores em {unit}</small></article>;
 }
 export default function StudentAssessments({supabase,organizationId,professorId,userId,students,onBack}:Props) {
   const [studentId,setStudentId] = useState("");
