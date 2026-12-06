@@ -61,3 +61,21 @@
  .st-hero-watermark{right:-14px;width:82%;max-height:135px;opacity:.19}
  .st-hero-content{max-width:78%}
 }
+
+.st-registration-schedules{margin:18px 0;padding:16px;border:1px solid #dce6f1;border-radius:14px;background:#f8fbff}
+.st-registration-schedules>h3{margin:0 0 5px;color:#173b60;font-size:15px}
+.st-registration-schedules>p{margin:0 0 12px;color:#6a7e94;font-size:12px;line-height:1.5}
+.st-registration-schedules>small{display:block;margin-top:9px;color:#6a7e94;font-size:11px}
+.st-schedule-add-row{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.st-schedule-add-row label{display:grid;gap:5px;flex:1;min-width:120px;color:#516b85;font-size:11px;font-weight:700}
+.st-schedule-add-row select{width:100%;min-height:40px;padding:8px;border:1px solid #d5e1ed;border-radius:8px;background:#fff;color:#173b60}
+.st-schedule-add-row button{min-height:40px;padding:0 13px;border:0;border-radius:8px;background:#173f6d;color:#fff;font-weight:800;cursor:pointer}
+.st-training-schedule--pilates{border-color:#a9dafa;background:#eff9ff}
+.st-training-schedule--pilates legend{color:#145b88}
+.st-training-schedule--musculacao{border-color:#173f6d;background:#f0f4fa}
+.st-training-schedule--musculacao legend{color:#173f6d}
+.st-schedule-selected{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.st-schedule-selected>span{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;background:#e1f3ff;color:#145b88;font-size:11px;font-weight:700}
+.st-training-schedule--musculacao .st-schedule-selected>span{background:#173f6d;color:#fff}
+.st-schedule-selected button{border:0;background:transparent;color:inherit;font-size:16px;line-height:1;cursor:pointer}
+.st-schedule-selected>small{color:#74869b;font-size:11px}
