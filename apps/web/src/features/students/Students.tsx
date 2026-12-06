@@ -63,6 +63,40 @@ export default function Students({supabase,organizationId,students,canManage,use
   const finish=()=>{commands.push('q 0.03 0.16 0.29 rg 0 0 595 42 re f Q');txt(48,24,8,'CENTRO DE TREINAMENTO PERSONAL E PILATES','F2','1 1 1');txt(490,24,8,'PAG. '+page,'F1','1 1 1');streams.push(commands.join('\n'));commands=[];};
   const next=()=>{finish();page++;y=680;};
   const section=(g:{title:string;rows:{label:string;value:string}[]})=>{if(y<115)next();commands.push('q '+pale+' rg 48 '+(y-7)+' 499 25 re f Q');txt(59,y,10,g.title,'F2',blue);y-=29;const rows=g.rows.length?g.rows:[{label:'Registro',value:'Nenhuma informacao registrada'}];rows.forEach(row=>{const lines=wrap(row.value),height=Math.max(23,lines.length*12+6);if(y-height<70)next();txt(58,y,9,row.label,'F2',ink);lines.forEach((v,i)=>txt(245,y-i*12,9,v));y-=height;rule(y+4);});y-=13;};
+  if(comparison){
+   const chartRows=(title:string,items:{label:string;first:number|null;second:number|null;unit:string}[])=>{
+    const valid=items.filter(item=>item.first!==null&&item.second!==null&&Number.isFinite(item.first)&&Number.isFinite(item.second));
+    if(!valid.length)return;
+    next();txt(48,675,16,title,'F2',blue);
+    txt(48,652,9,'Comparacao visual dos resultados','F1','0.38 0.45 0.52');
+    commands.push('0.04 0.32 0.57 rg 48 625 10 10 re f');txt(64,627,8,'1a avaliacao - '+date(a.assessment_date));
+    commands.push('0.25 0.65 0.82 rg 285 625 10 10 re f');txt(301,627,8,'2a avaliacao - '+date(comparison.assessment_date));
+    let cy=590;
+    valid.forEach(item=>{
+     if(cy<100){next();txt(48,675,14,title+' (contin.)','F2',blue);cy=635;}
+     const max=Math.max(Math.abs(item.first as number),Math.abs(item.second as number),0.0001);
+     const bar1=Math.max(2,Math.abs(item.first as number)/max*220),bar2=Math.max(2,Math.abs(item.second as number)/max*220);
+     txt(48,cy,9,item.label,'F2',ink);
+     commands.push('0.04 0.32 0.57 rg 48 '+(cy-19)+' '+bar1.toFixed(2)+' 9 re f');
+     commands.push('0.25 0.65 0.82 rg 48 '+(cy-33)+' '+bar2.toFixed(2)+' 9 re f');
+     txt(280,cy-19,8,value(item.first,item.unit),'F1',ink);
+     txt(280,cy-33,8,value(item.second,item.unit),'F1',ink);
+     cy-=62;
+    });
+   };
+   chartRows('GRAFICO | COMPOSICAO CORPORAL',[
+    {label:'Peso',first:a.weight_kg,second:comparison.weight_kg,unit:'kg'},
+    {label:'IMC',first:a.bmi,second:comparison.bmi,unit:''},
+    {label:'Gordura corporal',first:a.body_fat_percent,second:comparison.body_fat_percent,unit:'%'},
+    {label:'Massa gorda',first:a.fat_mass_kg,second:comparison.fat_mass_kg,unit:'kg'},
+    {label:'Massa livre de gordura',first:a.fat_free_mass_kg,second:comparison.fat_free_mass_kg,unit:'kg'},
+    {label:'Soma das sete dobras',first:a.sum_of_skinfolds_mm,second:comparison.sum_of_skinfolds_mm,unit:'mm'}
+   ]);
+   const circumferenceKeys=Array.from(new Set([...Object.keys(a.circumferences||{}),...Object.keys(comparison.circumferences||{})]));
+   chartRows('GRAFICO | CIRCUNFERENCIAS',circumferenceKeys.map(label=>({label,first:a.circumferences?.[label]??null,second:comparison.circumferences?.[label]??null,unit:'cm'})));
+   const foldKeys=Array.from(new Set([...Object.keys(a.jackson_pollock_7||{}),...Object.keys(comparison.jackson_pollock_7||{})]));
+   chartRows('GRAFICO | DOBRAS CUTANEAS',foldKeys.map(label=>({label,first:a.jackson_pollock_7?.[label]??null,second:comparison.jackson_pollock_7?.[label]??null,unit:'mm'})));
+  }
   txt(48,675,17,comparison?'RELATORIO COMPARATIVO DE AVALIACOES':'RELATORIO DE AVALIACAO FISICA','F2',blue);txt(48,653,11,selected?.full_name||'Aluno','F2',ink);txt(48,635,9,comparison?'De '+date(a.assessment_date)+' para '+date(comparison.assessment_date):'Data: '+date(a.assessment_date)+'   |   Tipo: '+(a.assessment_type==='initial'?'Avaliacao inicial':a.assessment_type==='reassessment'?'Reavaliacao':'Avaliacao especifica'),'F1','0.38 0.45 0.52');commands.push(blue+' RG 48 622 m 547 622 l 2 w S');y=602;groups.forEach(section);finish();
   const refs:number[]=[];streams.forEach(stream=>{const body='q 0.03 0.16 0.29 rg 0 700 595 142 re f Q\nq 595 0 0 142 0 700 cm /Logo Do Q\n'+stream;const c=add('<< /Length '+enc(body).length+' >>\nstream\n'+body+'\nendstream');refs.push(add('<< /Type /Page /Parent '+pages+' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 '+regular+' 0 R /F2 '+bold+' 0 R >> /XObject << /Logo '+image+' 0 R >> >> /Contents '+c+' 0 R >>'));});
   objs[catalog-1]=enc('<< /Type /Catalog /Pages '+pages+' 0 R >>');objs[pages-1]=enc('<< /Type /Pages /Kids ['+refs.map(n=>n+' 0 R').join(' ')+'] /Count '+refs.length+' >>');
