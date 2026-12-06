@@ -52,7 +52,7 @@ export default function App() {
       setProfessorId(professor?.id || '');
       const { data: people, error: peopleError } = await supabase.from('students')
         .select('id, full_name, birth_date, assigned_professor_id, phone, email, status, notes')
-        .eq('organization_id', active.organization_id).eq('status', 'active')
+        .eq('organization_id', active.organization_id)
         .order('full_name');
       if (peopleError) throw peopleError;
       setStudents((people || []) as Student[]);
