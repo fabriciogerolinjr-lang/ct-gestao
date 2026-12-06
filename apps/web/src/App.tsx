@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import StudentAssessments from './features/assessments/StudentAssessments';
 import Students from './features/students/Students';
+import Agenda from './features/agenda/Agenda';
 import { supabase, supabaseReady } from './lib/supabaseClient';
 
 const OWNER_BOOTSTRAP_EMAIL = 'fabriciogerolinjr@gmail.com';
@@ -23,7 +24,7 @@ export default function App() {
   const [membership, setMembership] = useState<Membership | null>(null);
   const [professorId, setProfessorId] = useState('');
   const [students, setStudents] = useState<Student[]>([]);
-  const [page, setPage] = useState<'home' | 'assessments' | 'students' | 'newStudent'>('home');
+  const [page, setPage] = useState<'home' | 'assessments' | 'students' | 'newStudent' | 'agenda'>('home');
   const [refreshing, setRefreshing] = useState(false);
   const canAssess = ['owner','admin','professor'].includes(membership?.role || '');
 
@@ -126,12 +127,14 @@ export default function App() {
 
   if (page === 'students' || page === 'newStudent') return <Students supabase={supabase!} organizationId={membership.organization_id} students={students} canManage={['owner','admin'].includes(membership.role)} userId={session.user.id} initialMode={page==='newStudent'?'new':'list'} onBack={()=>setPage('home')} onRefresh={loadWorkspace}/>;
 
+  if (page === 'agenda') return <Agenda onBack={()=>setPage('home')}/>;
+
   if (page === 'assessments') return <StudentAssessments supabase={supabase!} organizationId={membership.organization_id} professorId={professorId} userId={session.user.id} students={['owner','admin'].includes(membership.role) ? students : students.filter(s=>Boolean(s.assigned_professor_id))} onBack={()=>setPage('home')}/>;
 
   return <main className="app-shell"><header className="topbar"><Brand compact/><div className="account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header><section className="welcome"><div><p className="eyebrow">PAINEL DO CT</p><h1>Olá, seja bem-vindo.</h1><p>Seu centro de gestão começa aqui.</p></div><div className="role-chip">{roleName}</div></section>
     <section className="workspace-card"><div><span className="muted">Organização</span><h2>{orgName}</h2><p className="muted">Área segura conectada ao Supabase</p></div><button className="icon-button" onClick={()=>void loadWorkspace()} disabled={refreshing} aria-label="Atualizar"><span className={refreshing?'spin':''}>↻</span></button></section>
     {error && <div className="alert error">{error}</div>}
-    <h2 className="section-title">Módulos</h2><div className="module-grid">{canAssess && <button className="module-card" onClick={()=>setPage('assessments')}><span className="module-icon">◉</span><strong>Avaliações físicas</strong><small>Medidas, testes e evolução</small><span className="module-arrow">›</span></button>}{!canAssess && <div className="module-card disabled"><strong>Avaliações físicas</strong><small>Acesso restrito ao professor e à gestão</small></div>}<div className="module-card disabled"><span className="module-icon">▦</span><strong>Agenda</strong><small>Em preparação</small></div>{['owner','admin'].includes(membership.role)&&<button className="module-card" onClick={()=>setPage("newStudent")}><span className="module-icon">＋</span><strong>Cadastrar aluno</strong><small>Novo cadastro de aluno</small><span className="module-arrow">›</span></button>}<button className="module-card" onClick={()=>setPage("students")}><span className="module-icon">♙</span><strong>Alunos</strong><small>Lista, avaliações e financeiro</small><span className="module-arrow">›</span></button><div className="module-card disabled"><span className="module-icon">▤</span><strong>Financeiro</strong><small>Em preparação</small></div></div>
+    <h2 className="section-title">Módulos</h2><div className="module-grid">{canAssess && <button className="module-card" onClick={()=>setPage('assessments')}><span className="module-icon">◉</span><strong>Avaliações físicas</strong><small>Medidas, testes e evolução</small><span className="module-arrow">›</span></button>}{!canAssess && <div className="module-card disabled"><strong>Avaliações físicas</strong><small>Acesso restrito ao professor e à gestão</small></div>}<button className="module-card" onClick={()=>setPage('agenda')}><span className="module-icon">▦</span><strong>Agenda</strong><small>Horários e disponibilidade das aulas</small><span className="module-arrow">›</span></button>{['owner','admin'].includes(membership.role)&&<button className="module-card" onClick={()=>setPage("newStudent")}><span className="module-icon">＋</span><strong>Cadastrar aluno</strong><small>Novo cadastro de aluno</small><span className="module-arrow">›</span></button>}<button className="module-card" onClick={()=>setPage("students")}><span className="module-icon">♙</span><strong>Alunos</strong><small>Lista, avaliações e financeiro</small><span className="module-arrow">›</span></button><div className="module-card disabled"><span className="module-icon">▤</span><strong>Financeiro</strong><small>Em preparação</small></div></div>
     <p className="footer-note">CT Gestão · Uma experiência única para toda a equipe.</p>
   </main>;
 }
