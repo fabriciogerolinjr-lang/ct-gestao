@@ -80,7 +80,7 @@ export default function App() {
     const { data, error: signupError } = await supabase.auth.signUp({
       email: OWNER_BOOTSTRAP_EMAIL,
       password,
-      options: { emailRedirectTo: window.location.origin }
+      options: { emailRedirectTo: `${window.location.origin}/ct-gestao/` }
     });
     if (signupError) {
       setError(signupError.message.toLowerCase().includes('already') ? 'Este e-mail já possui uma conta. Volte para entrar ou use “Esqueci minha senha”.' : 'Não foi possível iniciar o primeiro acesso. Tente novamente ou fale com o suporte.');
