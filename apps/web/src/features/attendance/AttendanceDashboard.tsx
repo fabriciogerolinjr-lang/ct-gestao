@@ -9,7 +9,7 @@ type Status = 'present'|'absent'|'justified';
 type RecordRow = { recurring_schedule_id:string; status:Status };
 type Props = { supabase:SupabaseClient; organizationId:string; students:Student[]; onBack:()=>void };
 const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
-const weekdayOf=(date:string)=>{const d=new Date(date+'T12:00:00');return (d.getDay()+6)%7;};
+const weekdayOf=(date:string)=>{const d=new Date(date+'T12:00:00');return d.getDay()===0?7:d.getDay();};
 const fmtDate=(date:string)=>new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 const fmtTime=(value:string)=>value.slice(0,5);
 export default function AttendanceDashboard({supabase,organizationId,students,onBack}:Props){
@@ -24,7 +24,7 @@ export default function AttendanceDashboard({supabase,organizationId,students,on
  async function load(){
   setLoading(true);setError('');
   const weekday=weekdayOf(date);
-  if(weekday===0||weekday===6){setSchedules([]);setRecords({});setUpdated(new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));setLoading(false);return;}
+  if(weekday===6||weekday===7){setSchedules([]);setRecords({});setUpdated(new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));setLoading(false);return;}
   const {data:slots,error:slotError}=await supabase.from('recurring_student_schedules')
    .select('id,student_id,starts_at,modality').eq('organization_id',organizationId).eq('weekday',weekday).order('starts_at');
   if(slotError){setError('Não foi possível carregar os horários deste dia.');setLoading(false);return;}
@@ -73,7 +73,7 @@ export default function AttendanceDashboard({supabase,organizationId,students,on
    </section>
    <div className="attendance-progress"><div><span>Chamadas concluídas</span><b>{summary.total?Math.round((summary.present+summary.absent+summary.justified)/summary.total*100):0}%</b></div><div className="attendance-progress-track"><i style={{width:(summary.total?(summary.present+summary.absent+summary.justified)/summary.total*100:0)+'%'}}/></div></div>
    {error&&<div className="agenda-error">{error}</div>}
-   {groups.length===0?<div className="attendance-empty">{weekdayOf(date)===0||weekdayOf(date)===6?'Não há aulas regulares cadastradas para este dia da semana.':'Nenhum aluno está previsto na agenda para este dia.'}</div>:<section className="attendance-times">{groups.map(([time,items])=><article className="attendance-time-card" key={time}><header><strong>{time}</strong><span>{items.length} {items.length===1?'aluno':'alunos'}</span></header>{items.map(item=>{const status=records[item.id]||'pending';return <div className="attendance-person" key={item.id}><div><b>{names.get(item.student_id)||'Aluno'}</b><small>{item.modality==='pilates'?'Pilates':'Musculação'}</small></div><span className={'attendance-status '+status}>{status==='present'?'Presente':status==='absent'?'Falta':status==='justified'?'Justificada':'Pendente'}</span></div>;})}</article>)}</section>}
+   {groups.length===0?<div className="attendance-empty">{weekdayOf(date)===6||weekdayOf(date)===7?'Não há aulas regulares cadastradas para este dia da semana.':'Nenhum aluno está previsto na agenda para este dia.'}</div>:<section className="attendance-times">{groups.map(([time,items])=><article className="attendance-time-card" key={time}><header><strong>{time}</strong><span>{items.length} {items.length===1?'aluno':'alunos'}</span></header>{items.map(item=>{const status=records[item.id]||'pending';return <div className="attendance-person" key={item.id}><div><b>{names.get(item.student_id)||'Aluno'}</b><small>{item.modality==='pilates'?'Pilates':'Musculação'}</small></div><span className={'attendance-status '+status}>{status==='present'?'Presente':status==='absent'?'Falta':status==='justified'?'Justificada':'Pendente'}</span></div>;})}</article>)}</section>}
    <p className="attendance-footnote">Os registros são atualizados quando o professor salva a chamada. “Pendente” significa que ainda não houve marcação, não que o aluno faltou.</p>
    {updated&&<small className="attendance-updated">Última atualização: {updated}</small>}
   </>}
