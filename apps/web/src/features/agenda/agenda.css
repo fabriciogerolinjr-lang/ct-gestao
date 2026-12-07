@@ -39,3 +39,17 @@
 .agenda-student-chip--musculacao button{color:#d7e8f8}
 .agenda-conflict{display:grid;gap:5px;padding:13px 14px;margin:12px 0;background:#fff5e7;border:1px solid #f0c77f;border-radius:11px;color:#7a4b08;font-size:13px;line-height:1.45}
 .agenda-conflict b{font-size:13px}
+
+.agenda-attendance-open{justify-self:start;display:flex;align-items:center;gap:7px;border:1px solid #b9d8c7;background:#effaf3;color:#176a37;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800;cursor:pointer}
+.agenda-attendance-open small{font-size:10px;font-weight:600;opacity:.75}
+.agenda-attendance-modal{width:min(100%,540px)}
+.agenda-attendance-list{display:grid;gap:10px;margin:16px 0}
+.agenda-attendance-student{display:grid;gap:9px;padding:12px;border:1px solid #dce5f0;border-radius:12px;background:#fbfdff}
+.agenda-attendance-student>strong{font-size:14px;color:#193b5c}
+.agenda-attendance-student>small{font-size:10px;color:#8493a6}
+.agenda-attendance-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.agenda-attendance-actions button{min-height:38px;border:1px solid #d5e0ed;border-radius:9px;background:#fff;color:#526b84;font-size:11px;font-weight:800;padding:6px 4px}
+.agenda-attendance-actions button.is-present{background:#e9f8ef;border-color:#8bd0a4;color:#176a37}
+.agenda-attendance-actions button.is-absent{background:#fff0f0;border-color:#e6a4a4;color:#a22d36}
+.agenda-attendance-actions button.is-justified{background:#fff7e8;border-color:#e8c77d;color:#80540c}
+@media(max-width:390px){.agenda-attendance-actions button{font-size:10px}}
