@@ -16,6 +16,7 @@ function prettyDate(value:string){return new Date(value+'T12:00:00').toLocaleDat
 const modalityLabel=(m:Modality|null)=>m==='pilates'?'Pilates':m==='musculacao'?'Musculação':'Modalidade não identificada';
 export default function Agenda({supabase,organizationId,userId,students,userRole,professorModality,onBack}:Props) {
  const today=dateKey(new Date());
+ const [calendarMonth,setCalendarMonth]=useState(dateKey(new Date(new Date().getFullYear(),new Date().getMonth(),1)));
  const isManager=['owner','admin'].includes(userRole);
  const forcedModality:Modality|null=isManager?null:professorModality;
  const [viewModality,setViewModality]=useState<'all'|Modality>(isManager?'all':(forcedModality||'pilates'));
@@ -28,6 +29,20 @@ export default function Agenda({supabase,organizationId,userId,students,userRole
  const [attendance,setAttendance]=useState<Record<string,AttendanceStatus>>({});
  const [attendanceBusy,setAttendanceBusy]=useState(false);
  const [attendanceError,setAttendanceError]=useState('');
+ const calendarCells=useMemo(()=>{
+  const first=new Date(calendarMonth+'T12:00:00');
+  const start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+  return Array.from({length:42},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return dateKey(d);});
+ },[calendarMonth]);
+ const calendarTitle=new Date(calendarMonth+'T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ function selectCalendarDate(value:string){
+  setWeek(dateKey(mondayOf(value)));
+  const day=new Date(value+'T12:00:00').getDay();
+  setExpandedDay(day>=1&&day<=5?day:null);
+ }
+ function shiftCalendarMonth(amount:number){
+  const d=new Date(calendarMonth+'T12:00:00');d.setMonth(d.getMonth()+amount);setCalendarMonth(dateKey(new Date(d.getFullYear(),d.getMonth(),1)));
+ }
  const activeStudents=useMemo(()=>students.filter(s=>s.status==='active'&&(s.modality===scheduleModality||s.modality==='ambos')).sort((a,b)=>a.full_name.localeCompare(b.full_name,'pt-BR')),[students,scheduleModality]);
  const filteredStudents=useMemo(()=>activeStudents.filter(s=>s.full_name.toLowerCase().includes(search.toLowerCase())),[activeStudents,search]);
  async function loadSchedules(){setLoading(true);setError('');const {data,error:loadError}=await supabase.from('recurring_student_schedules').select('id, student_id, weekday, starts_at, modality').eq('organization_id',organizationId).order('weekday').order('starts_at');if(loadError)setError('Não foi possível carregar os horários. Verifique sua conexão e tente novamente.');else setSchedules((data||[]) as Schedule[]);setLoading(false);}
@@ -101,7 +116,12 @@ export default function Agenda({supabase,organizationId,userId,students,userRole
   <header className="agenda-header"><button className="agenda-back" onClick={onBack}>← Voltar</button><p className="eyebrow">CT GESTÃO</p><h1>Agenda semanal</h1><p className="agenda-subtitle">Horários independentes por modalidade, com identificação visual e prevenção de conflitos.</p></header>
   {isManager?<div className="agenda-modality-tabs" role="tablist" aria-label="Modalidade da agenda"><button className={viewModality==='all'?'is-active':''} onClick={()=>setViewModality('all')}>Todas</button><button className={viewModality==='pilates'?'is-active agenda-tab-pilates':''} onClick={()=>setViewModality('pilates')}>Pilates</button><button className={viewModality==='musculacao'?'is-active agenda-tab-musculacao':''} onClick={()=>setViewModality('musculacao')}>Musculação</button><span>Visualização da gestão</span></div>:<div className="agenda-professor-label">Sua agenda: <b>{modalityLabel(activeModality)}</b></div>}
   <div className="agenda-legend"><span><i className="agenda-legend-pilates"/> Pilates · azul-claro</span><span><i className="agenda-legend-musculacao"/> Musculação · azul-escuro</span></div>
-  <div className="agenda-week-picker"><label>Semana de <input type="date" value={week} onChange={e=>setWeek(dateKey(mondayOf(e.target.value)))}/></label><span>As datas acompanham o calendário automaticamente.</span></div>
+  <section className="agenda-mini-calendar" aria-label="Calendário mensal">
+   <header><button type="button" aria-label="Mês anterior" onClick={()=>shiftCalendarMonth(-1)}>‹</button><strong>{calendarTitle}</strong><button type="button" aria-label="Próximo mês" onClick={()=>shiftCalendarMonth(1)}>›</button></header>
+   <div className="agenda-mini-weekdays">{['S','T','Q','Q','S','S','D'].map((d,i)=><span key={i}>{d}</span>)}</div>
+   <div className="agenda-mini-days">{calendarCells.map(value=>{const d=new Date(value+'T12:00:00');const inMonth=d.getMonth()===new Date(calendarMonth+'T12:00:00').getMonth();const selected=mondayOf(value).toISOString().slice(0,10)===week;return <button type="button" key={value} className={['agenda-mini-day',!inMonth?'is-outside':'',value===today?'is-today':'',selected?'is-selected-week':'',value===today?'is-current':''].filter(Boolean).join(' ')} onClick={()=>selectCalendarDate(value)}>{d.getDate()}</button>})}</div>
+   <p>Toque em um dia para abrir a semana correspondente.</p>
+  </section>
   {notice&&<div className="agenda-success">{notice}</div>}{error&&!slot&&<div className="agenda-error">{error}</div>}
   {loading?<div className="agenda-loading">Carregando agenda…</div>:<section className="agenda-day-list">{weekdays.map(day=>{const date=dayDate(week,day.id);return <article className="agenda-day" key={day.id}><button className="agenda-day-toggle" aria-expanded={expandedDay===day.id} onClick={()=>setExpandedDay(current=>current===day.id?null:day.id)}><h2>{day.label} <small>{prettyDate(date)}</small></h2><span className="agenda-day-chevron">{expandedDay===day.id?"−":"+"}</span></button>{expandedDay===day.id&&<div className="agenda-time-list">{times.map((time,index)=>{const assigned=visibleSchedules.filter(s=>s.weekday===day.id&&clock(s.starts_at)===time);const end=index===4?'11:00':index===10?'21:00':String(Number(time.slice(0,2))+1).padStart(2,'0')+':00';return <div className="agenda-time-row" key={time}><div className="agenda-time-label"><strong>{time}</strong><span>{end}</span></div><div className="agenda-assigned">{assigned.map(item=><div className={'agenda-student-chip '+(item.modality==='pilates'?'agenda-student-chip--pilates':'agenda-student-chip--musculacao')} key={item.id}><span>{studentName(item.student_id)}</span><button aria-label={'Remover '+studentName(item.student_id)} onClick={()=>void removeSchedule(item.id)}>×</button></div>)}<button className="agenda-add-student" onClick={()=>openSlot(day.id,time)}><span>＋</span>{assigned.length?'Adicionar aluno':'Adicionar aluno neste horário'}</button>{assigned.length>0&&<button className="agenda-attendance-open" onClick={()=>void openAttendance(day.id,time,date,assigned)}>✓ Fazer chamada <small>{assigned.length} {assigned.length===1?'aluno':'alunos'}</small></button>}</div></div>;})}</div>}</article>})}</section>}
   <p className="agenda-note">Intervalo sem aulas: das 11h às 15h. Cada modalidade possui seus próprios horários fixos. A inclusão é bloqueada quando o aluno já está na outra modalidade no mesmo dia e horário.</p>
