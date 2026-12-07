@@ -339,3 +339,86 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .agenda-header h1:before,.team-header h1:before,.attendance-head h1:before,.ct-assessment__header h1:before{width:32px;height:32px;margin-right:8px}
  .st-hero-content{max-width:82%}
 }
+
+
+/* CT Gestão — painel inicial alinhado à identidade visual dos módulos */
+.app-shell{
+  position:relative;isolation:isolate;min-height:100vh;overflow:hidden;
+  background:linear-gradient(180deg,#f2f7fb 0%,#f8fbfd 48%,#eef5fa 100%);
+  color:#173653;
+}
+.app-shell::after{
+  content:"";position:absolute;z-index:-1;right:18px;bottom:18px;width:76px;height:76px;
+  background:url("../ct-logo-icone.svg") center/contain no-repeat;
+  opacity:.075;filter:grayscale(1);pointer-events:none;
+}
+.app-shell .topbar{
+  margin:0 -22px;padding:14px 22px 16px;
+  background:linear-gradient(115deg,#082744 0%,#104b78 72%,#087dcc 125%);
+  border:0;border-radius:0 0 20px 20px;
+  box-shadow:0 10px 24px #0b31501c;
+}
+.app-shell .account{color:#d6e8f5}
+.app-shell .account .text-button{background:#ffffff18;color:#fff;border:1px solid #ffffff40;border-radius:9px;padding:8px 12px}
+.app-shell .welcome{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin-top:22px;padding:24px 25px;border-radius:19px;
+  background:linear-gradient(125deg,#0b2b4b 0%,#104a78 75%,#087dcc 140%);
+  box-shadow:0 12px 28px #0b31501a;
+}
+.app-shell .welcome::after{
+  content:"";position:absolute;z-index:-1;right:12px;bottom:-25px;width:150px;height:150px;
+  background:url("../ct-logo-icone.svg") center/contain no-repeat;
+  opacity:.13;filter:brightness(0) invert(1);pointer-events:none;
+}
+.app-shell .welcome .eyebrow{color:#8bd8ff;letter-spacing:.16em;font-weight:900}
+.app-shell .welcome h1,.app-shell .welcome h1 span{color:#fff}
+.app-shell .welcome p:last-child{color:#d2e6f5}
+.app-shell .role-chip{background:#ffffff18;color:#fff;border:1px solid #ffffff38}
+.app-shell .role-dot{background:#7de0b0}
+.app-shell .workspace-card{
+  background:#fff;color:#123653;border:1px solid #d9e8f2;border-radius:16px;
+  box-shadow:0 6px 20px #0b31500b;
+}
+.app-shell .workspace-card .muted{color:#71869a}
+.app-shell .workspace-card h2{color:#0b2b4b}
+.app-shell .icon-button{background:#eaf5fb;color:#087dcc;border:1px solid #d5eaf5}
+.app-shell .eyebrow{color:#398bb9;letter-spacing:.15em;font-weight:900}
+.app-shell .section-title{color:#0b2b4b;font-size:clamp(21px,3vw,27px);letter-spacing:-.035em}
+.app-shell .overview-card{
+  background:#fff;border:1px solid #dce8f1;border-radius:16px;
+  box-shadow:0 6px 18px #0b31500a;
+}
+.app-shell .overview-icon{background:#e5f4fc;color:#087dcc;border-radius:12px}
+.app-shell .overview-card strong{color:#0b2b4b}
+.app-shell .modules-heading>span{color:#91a5b7;letter-spacing:.15em;font-weight:900}
+.app-shell .module-card{
+  border:1px solid #d8e7f1;border-radius:17px;background:#fff;
+  box-shadow:0 6px 18px #0b31500a;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.app-shell .module-card:not(.disabled):hover{border-color:#8bc9e9;box-shadow:0 10px 24px #087dcc18;transform:translateY(-2px)}
+.app-shell .module-icon{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:14px;
+  background:#e7f5fc;color:#087dcc;font-size:23px;
+}
+.app-shell .module-card strong{color:#123653;font-size:16px}
+.app-shell .module-card small{color:#748ba1;font-size:13px;line-height:1.45}
+.app-shell .module-arrow{color:#1686c3;font-size:27px}
+.app-shell .footer-note{position:relative;z-index:1}
+@media(max-width:600px){
+  .app-shell{padding:10px 12px 38px}
+  .app-shell .topbar{margin:0 -12px;padding:12px 16px 14px;border-radius:0 0 17px 17px}
+  .app-shell .welcome{margin-top:16px;padding:20px 17px;border-radius:16px}
+  .app-shell .welcome::after{width:105px;height:105px;right:4px}
+  .app-shell .overview-heading{align-items:flex-start;flex-direction:column}
+  .app-shell .overview-heading>span{font-size:10px}
+  .app-shell .overview-grid{gap:8px}
+  .app-shell .overview-card{padding:11px 8px;gap:7px;min-height:88px;border-radius:13px}
+  .app-shell .overview-icon{width:31px;height:31px;flex-basis:31px;font-size:17px}
+  .app-shell .overview-card strong{font-size:21px}
+  .app-shell .overview-card small{font-size:10px}
+  .app-shell .module-card{min-height:132px;padding:14px;border-radius:15px}
+  .app-shell .module-icon{width:42px;height:42px;border-radius:12px}
+  .app-shell .module-card strong{font-size:14px}
+  .app-shell .module-card small{font-size:12px}
+}
