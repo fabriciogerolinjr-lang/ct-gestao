@@ -7,7 +7,7 @@ type Assignment = { id:string; student_id:string; professor_id:string; modality:
 type Props = { supabase:SupabaseClient; organizationId:string; userId:string; onBack:()=>void };
 export default function Team({supabase,organizationId,userId,onBack}:Props) {
  const [students,setStudents]=useState<Student[]>([]),[professors,setProfessors]=useState<Professor[]>([]),[assignments,setAssignments]=useState<Assignment[]>([]);
- const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');\n const [setupLinks,setSetupLinks]=useState<Record<string,string>>({});
  const [thiagoName,setThiagoName]=useState('Thiago de Souza Barbosa'),[thiagoEmail,setThiagoEmail]=useState('thiagosbarbosa99@gmail.com');
  const [larissaName,setLarissaName]=useState('Larissa Mariana dos Santos'),[larissaEmail,setLarissaEmail]=useState('lari2301mari@gmail.com');
  async function load(){
@@ -26,6 +26,13 @@ export default function Team({supabase,organizationId,userId,onBack}:Props) {
   const {data,error:invokeError}=await supabase.functions.invoke('invite-professor',{body:{organizationId,fullName,email,modality}});
   if(invokeError||data?.error)setError(data?.error||'Não foi possível enviar o convite. Verifique a configuração de e-mail do Supabase.');
   else {setNotice('Convite enviado para '+email+'. O profissional deverá abrir o e-mail e criar a própria senha.');await load();}
+  setBusy(false);
+ }
+ async function createSetupLink(professor:Professor){
+  setBusy(true);setError('');setNotice('');
+  const {data,error:invokeError}=await supabase.functions.invoke('create-teacher-setup-link',{body:{organizationId,professorId:professor.id}});
+  if(invokeError||data?.error)setError(data?.error||'Não foi possível gerar o link. Tente novamente.');
+  else if(data?.setupUrl){setSetupLinks(current=>({...current,[professor.id]:data.setupUrl}));setNotice('Link individual criado para '+(professor.email||'o professor')+'. Envie somente a ele.');}
   setBusy(false);
  }
  async function assign(student:Student,modality:'pilates'|'musculacao',professorId:string){
@@ -47,7 +54,7 @@ export default function Team({supabase,organizationId,userId,onBack}:Props) {
     <article className="team-professor"><span className="team-modality">🏋️ MUSCULAÇÃO</span><label>Nome completo<input value={thiagoName} onChange={e=>setThiagoName(e.target.value)}/></label><label>E-mail<input type="email" value={thiagoEmail} onChange={e=>setThiagoEmail(e.target.value)}/></label><button className="team-primary" disabled={busy||!thiagoName.trim()||!thiagoEmail.trim()||professors.some(p=>p.active&&p.modality==='musculacao')} onClick={()=>void invite(thiagoName,thiagoEmail,'musculacao')}>{professors.some(p=>p.active&&p.modality==='musculacao')?'Professor já cadastrado':busy?'Enviando…':'Enviar convite ao Thiago'}</button></article>
     <article className="team-professor"><span className="team-modality">🧘 PILATES</span><label>Nome completo<input value={larissaName} onChange={e=>setLarissaName(e.target.value)}/></label><label>E-mail<input type="email" value={larissaEmail} onChange={e=>setLarissaEmail(e.target.value)}/></label><button className="team-primary" disabled={busy||!larissaName.trim()||!larissaEmail.trim()||professors.some(p=>p.active&&p.modality==='pilates')} onClick={()=>void invite(larissaName,larissaEmail,'pilates')}>{professors.some(p=>p.active&&p.modality==='pilates')?'Professora já cadastrada':busy?'Enviando…':'Enviar convite à Larissa'}</button></article>
    </div>
-   <div className="team-roster"><h3>Equipe cadastrada</h3>{loading?<p>Carregando…</p>:professors.length?professors.map(p=><div className="team-roster-row" key={p.id}><span><b>{p.profiles?.[0]?.full_name||'Professor'}</b><small>{p.email||'E-mail não informado'}</small></span><span className="team-tag">{p.modality==='pilates'?'Pilates':'Musculação'}</span></div>):<p className="team-muted">Nenhum professor cadastrado ainda.</p>}</div>
+   <div className="team-roster"><h3>Equipe cadastrada</h3>{loading?<p>Carregando…</p>:professors.length?professors.map(p=><div className="team-roster-row" key={p.id}><span><b>{p.profiles?.[0]?.full_name||'Professor'}</b><small>{p.email||'E-mail não informado'}</small><span className="team-tag">{p.modality==='pilates'?'Pilates':'Musculação'}</span><button className="team-primary" disabled={busy||!p.active||!p.email} onClick={()=>void createSetupLink(p)}>{busy?'Gerando…':'Gerar link para criar senha'}</button>{setupLinks[p.id]&&<div className="team-setup-link"><p>Envie este link somente para este professor:</p><a href={setupLinks[p.id]} target="_blank" rel="noreferrer">Abrir primeiro acesso</a><button type="button" className="team-primary" onClick={()=>void navigator.clipboard.writeText(setupLinks[p.id])}>Copiar link</button></div>}</span></div>):<p className="team-muted">Nenhum professor cadastrado ainda.</p>}</div>
   </section>
   <section className="team-card"><span className="team-kicker">VÍNCULO DOS ALUNOS</span><h2>Distribuir por modalidade</h2><p>Um aluno de modalidade “Ambos” pode ter um professor diferente em cada atividade. Só o profissional vinculado verá o aluno e os horários dele.</p>
    {loading?<p>Carregando alunos…</p>:students.length?students.map(s=><article className="team-student" key={s.id}><div className="team-student-name"><b>{s.full_name}</b><small>{s.modality==='ambos'?'Pilates e musculação':s.modality==='pilates'?'Pilates':s.modality==='musculacao'?'Musculação':'Modalidade não definida'}</small></div>
