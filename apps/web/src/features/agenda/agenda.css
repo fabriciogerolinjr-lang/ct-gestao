@@ -53,3 +53,18 @@
 .agenda-attendance-actions button.is-absent{background:#fff0f0;border-color:#e6a4a4;color:#a22d36}
 .agenda-attendance-actions button.is-justified{background:#fff7e8;border-color:#e8c77d;color:#80540c}
 @media(max-width:390px){.agenda-attendance-actions button{font-size:10px}}
+
+.agenda-mini-calendar{max-width:360px;margin:16px 0 18px;padding:12px 14px;background:#fff;border:1px solid #dce5f0;border-radius:14px;box-shadow:0 3px 12px #1837540a}
+.agenda-mini-calendar>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.agenda-mini-calendar>header strong{text-transform:capitalize;color:#294461;font-size:14px}
+.agenda-mini-calendar>header button{width:30px;height:30px;border:0;border-radius:8px;background:#f0f5fb;color:#2466a4;font-size:23px;line-height:1;cursor:pointer}
+.agenda-mini-weekdays,.agenda-mini-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.agenda-mini-weekdays span{padding:4px 0;color:#8292a6;font-size:10px;font-weight:800}
+.agenda-mini-day{height:32px;border:1px solid transparent;border-radius:8px;background:transparent;color:#38536f;font-size:12px;font-weight:600;cursor:pointer}
+.agenda-mini-day.is-outside{color:#bdc7d3}
+.agenda-mini-day.is-selected-week{background:#edf4fc}
+.agenda-mini-day.is-current{border-color:#347fc2;color:#145b9f;font-weight:900}
+.agenda-mini-day.is-selected-week.is-current{background:#dceeff}
+.agenda-mini-day:active{background:#d7eaff}
+.agenda-mini-calendar>p{margin:8px 0 0;color:#8292a6;font-size:10px}
+@media(max-width:700px){.agenda-mini-calendar{max-width:100%;padding:10px 12px}.agenda-mini-day{height:30px}}
