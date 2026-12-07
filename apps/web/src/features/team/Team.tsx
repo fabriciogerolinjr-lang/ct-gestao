@@ -7,7 +7,8 @@ type Assignment = { id:string; student_id:string; professor_id:string; modality:
 type Props = { supabase:SupabaseClient; organizationId:string; userId:string; onBack:()=>void };
 export default function Team({supabase,organizationId,userId,onBack}:Props) {
  const [students,setStudents]=useState<Student[]>([]),[professors,setProfessors]=useState<Professor[]>([]),[assignments,setAssignments]=useState<Assignment[]>([]);
- const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');\n const [setupLinks,setSetupLinks]=useState<Record<string,string>>({});
+ const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [setupLinks,setSetupLinks]=useState<Record<string,string>>({});
  const [thiagoName,setThiagoName]=useState('Thiago de Souza Barbosa'),[thiagoEmail,setThiagoEmail]=useState('thiagosbarbosa99@gmail.com');
  const [larissaName,setLarissaName]=useState('Larissa Mariana dos Santos'),[larissaEmail,setLarissaEmail]=useState('lari2301mari@gmail.com');
  async function load(){
