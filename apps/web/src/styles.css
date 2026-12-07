@@ -282,3 +282,60 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .st-card label,.team-professor label,.team-student label{color:#38536c}
 .st-card input,.st-card select,.st-card textarea,.team-professor input,.team-student select,.agenda-field>input,.agenda-field select,.attendance-controls input{border-color:#d8e5ee;border-radius:10px}
 @media(max-width:600px){.module-shell{padding-bottom:88px}.module-shell::after{right:13px;bottom:12px;width:54px;height:54px;opacity:.10}.module-topbar{margin-bottom:13px}.agenda-header,.team-header,.attendance-head{padding:15px;border-radius:14px}}
+
+/* SISTEMA VISUAL CT — aplicação transversal a todos os módulos */
+:root{--ct-navy:#0b2b4b;--ct-blue:#087dcc;--ct-sky:#7bcdf3;--ct-bg:#f4f8fb;--ct-stroke:#dce8f1;--ct-text:#183653;--ct-muted:#71869a}
+.module-shell{background:var(--ct-bg)!important;color:var(--ct-text);min-height:100vh}
+.module-shell::after{right:18px;bottom:16px;width:64px;height:64px;opacity:.09}
+.module-topbar{display:flex;align-items:center;justify-content:flex-end;min-height:42px;padding:4px 0 12px;border-bottom:1px solid var(--ct-stroke)}
+.module-account{font-size:11px;color:var(--ct-muted)}
+.agenda-header,.team-header,.attendance-head,.ct-assessment__header,.st-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #d9e8f2!important;border-radius:17px!important;
+ background:linear-gradient(135deg,#0b2b4b 0%,#104a78 72%,#087dcc 140%)!important;
+ color:#fff!important;box-shadow:0 9px 24px #0b315014!important;
+}
+.agenda-header::after,.team-header::after,.attendance-head::after,.ct-assessment__header::after,.st-hero::after{
+ content:"";position:absolute;z-index:-1;right:12px;bottom:-20px;width:112px;height:112px;
+ background:url("../ct-logo-icone.svg") center/contain no-repeat;
+ opacity:.12;filter:brightness(0) invert(1);pointer-events:none;
+}
+.agenda-header h1,.team-header h1,.attendance-head h1,.ct-assessment__header h1,.st-hero h1{color:#fff!important;letter-spacing:-.035em}
+.agenda-subtitle,.team-header p,.attendance-subtitle,.ct-assessment__header p,.st-hero p{color:#d2e6f5!important}
+.agenda-header h1:before,.team-header h1:before,.attendance-head h1:before,.ct-assessment__header h1:before{
+ display:inline-grid;place-items:center;width:36px;height:36px;margin-right:10px;border-radius:11px;
+ background:#ffffff18;color:#8bd8ff;font-size:19px;vertical-align:middle;
+}
+.agenda-header h1:before{content:"▦"}
+.team-header h1:before{content:"♧"}
+.attendance-head h1:before{content:"✓"}
+.ct-assessment__header h1:before{content:"◉"}
+.agenda-day,.agenda-week-picker,.agenda-mini-calendar,.agenda-modality-tabs,.team-card,.team-professor,.attendance-controls,.attendance-progress,.attendance-time-card,.attendance-professor-card,.attendance-empty,.st-card,.ct-panel{
+ background:#fff;border-color:var(--ct-stroke)!important;border-radius:15px;box-shadow:0 5px 18px #0b31500a!important;
+}
+.agenda-day h2,.team-card h2,.st-card h2,.ct-panel h2{color:var(--ct-navy)}
+.agenda-summary>div,.attendance-summary article{background:#fff;border-color:var(--ct-stroke);border-radius:13px}
+.agenda-summary strong,.attendance-summary strong{color:var(--ct-blue)}
+.agenda-save,.team-primary,.st-primary,.ct-primary,.ct-assessment button[type="submit"]{
+ background:linear-gradient(135deg,#087dcc,#075c9f)!important;color:#fff!important;border-radius:11px!important;
+ box-shadow:0 3px 0 #064875,0 7px 14px #087dcc20!important;
+}
+.agenda-back,.team-back,.attendance-controls>button,.st-light,.ct-secondary{
+ background:#eaf5fb!important;color:#145f94!important;border:1px solid #d5eaf5!important;border-radius:10px!important;
+}
+.agenda-field>input,.agenda-field select,.attendance-controls input,.st-card input,.st-card select,.st-card textarea,.team-professor input,.team-student select,.ct-grid input,.ct-grid select,.ct-grid textarea,.ct-test input,.ct-test select{
+ border-color:#d8e5ee!important;border-radius:10px!important;background:#fbfdff;
+}
+.agenda-shell,.team-shell,.attendance-dashboard,.ct-students,.ct-assessment{background:transparent!important}
+.st-hero-watermark{display:none!important}
+.st-hero-content{max-width:78%}
+.st-hero{min-height:150px}
+.module-shell button:focus-visible,.module-shell input:focus-visible,.module-shell select:focus-visible,.module-shell textarea:focus-visible{outline:3px solid #1689d744;outline-offset:2px}
+@media(max-width:600px){
+ .module-shell{padding:10px 12px 88px}
+ .module-shell::after{right:12px;bottom:12px;width:50px;height:50px;opacity:.09}
+ .agenda-header,.team-header,.attendance-head,.ct-assessment__header,.st-hero{padding:16px!important;border-radius:14px!important}
+ .agenda-header h1,.team-header h1,.attendance-head h1,.ct-assessment__header h1,.st-hero h1{font-size:25px}
+ .agenda-header h1:before,.team-header h1:before,.attendance-head h1:before,.ct-assessment__header h1:before{width:32px;height:32px;margin-right:8px}
+ .st-hero-content{max-width:82%}
+}
