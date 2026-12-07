@@ -221,3 +221,39 @@ body{background:var(--ct-paper);color:var(--ct-ink)}
 .welcome{
   background:linear-gradient(115deg,#071d35 0%,#103d68 58%,#0b5e95 100%)!important;
 }
+
+/* CT Gestão — acabamento visual unificado dos módulos */
+:root{--ct-navy:#0b2b4b;--ct-blue:#087dcc;--ct-blue-2:#1768bd;--ct-sky:#7bcdf3;--ct-pale:#eaf6fd;--ct-border:#d7e7f2;--ct-shadow:0 10px 28px #0b31500d}
+button{transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1689d744;outline-offset:2px}
+.module-card{border-color:var(--ct-border);box-shadow:var(--ct-shadow)}
+.module-icon{background:linear-gradient(145deg,#e7f7ff,#d7edfb);color:#087dcc;box-shadow:inset 0 1px 0 #fff}
+.module-card:not(.disabled):hover .module-icon{background:linear-gradient(145deg,#c9ecff,#b7e1f8);transform:translateY(-1px)}
+.agenda-header,.team-header{position:relative;padding:18px 20px;border:1px solid #d7e8f3;border-radius:20px;background:linear-gradient(120deg,#fff 0%,#f2f9fe 70%,#e6f5fd 100%);box-shadow:var(--ct-shadow)}
+.agenda-header h1,.team-header h1{color:var(--ct-navy);letter-spacing:-.035em}
+.agenda-header h1:before{content:"▦";display:inline-grid;place-items:center;width:38px;height:38px;margin-right:11px;border-radius:12px;background:#dff2fc;color:#087dcc;font-size:22px;vertical-align:middle}
+.team-header h1:before{content:"♧";display:inline-grid;place-items:center;width:38px;height:38px;margin-right:11px;border-radius:12px;background:#dff2fc;color:#087dcc;font-size:22px;vertical-align:middle}
+.agenda-back,.team-back{background:#e8f4fb;color:#1268a6;border-radius:10px;padding:9px 13px}
+.agenda-day,.team-card,.st-card{border-color:var(--ct-border);box-shadow:var(--ct-shadow)}
+.agenda-mini-calendar{border-color:#cfe3f1;box-shadow:0 8px 22px #0d46740c}
+.agenda-mini-day.is-selected-week{background:#e4f3fc;color:#145b91}
+.agenda-mini-day.is-current{border-color:#1689d7}
+.agenda-day-chevron{background:#e2f3fc;color:#087dcc}
+.agenda-add-student{border-color:#9ccce8;background:#f4fbff;color:#116ba9}
+.agenda-attendance-open{border-color:#a9d7e8;background:#eefaff;color:#176a8b}
+.agenda-save,.team-primary,.st-primary{background:linear-gradient(135deg,#168bd2,#075eaa);box-shadow:0 3px 0 #064b83,0 7px 15px #087dcc22}
+.agenda-modal,.team-professor,.st-card{box-shadow:var(--ct-shadow)}
+.team-kicker,.st-card h2,.st-card h3{color:#176ba8}
+.team-card h2,.st-card h2{letter-spacing:-.02em}
+.team-professor{border-color:#d8e8f2;background:linear-gradient(150deg,#fff,#fafdff)}
+.team-tag{background:#e4f4fc;color:#126ba7}
+.st-hero{background:radial-gradient(circle at 90% 10%,#54b8eb55,transparent 35%),linear-gradient(125deg,#082544,#0c5790 72%,#087eb9);box-shadow:0 14px 30px #0b315020}
+.st-card{border-radius:17px}
+.st-primary{border-radius:11px}
+.st-light{background:#e5f3fb;color:#145b91}
+.st-person--button:hover,.st-assessment-button:hover{background:#f0f8fd}
+.st-modality-option.is-selected{border-color:#168bd2;background:#eaf7fd;color:#075e9c;box-shadow:0 0 0 3px #168bd21a}
+.st-training-schedule--pilates{background:#f0faff;border-color:#a8d9f1}
+.st-training-schedule--musculacao{background:#f0f5fb;border-color:#9db5ce}
+.module-shell .module-account .text-button{background:#e8f4fb;color:#1268a6}
+@media(max-width:600px){.agenda-header,.team-header{padding:15px;border-radius:16px}.agenda-header h1,.team-header h1{font-size:26px}.agenda-header h1:before,.team-header h1:before{width:34px;height:34px;font-size:19px;margin-right:8px}}
