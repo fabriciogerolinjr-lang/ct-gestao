@@ -11,6 +11,7 @@ export default function Team({supabase,organizationId,userId,onBack}:Props) {
  const [setupLinks,setSetupLinks]=useState<Record<string,string>>({});
  const [thiagoName,setThiagoName]=useState('Thiago de Souza Barbosa'),[thiagoEmail,setThiagoEmail]=useState('thiagosbarbosa99@gmail.com');
  const [larissaName,setLarissaName]=useState('Larissa Mariana dos Santos'),[larissaEmail,setLarissaEmail]=useState('lari2301mari@gmail.com');
+ const [ownerName,setOwnerName]=useState('Fernanda Gerolin'),[ownerEmail,setOwnerEmail]=useState('feer.liima@hotmail.com');
  async function load(){
   setLoading(true);setError('');
   const [s,p,a]=await Promise.all([
@@ -27,6 +28,13 @@ export default function Team({supabase,organizationId,userId,onBack}:Props) {
   const {data,error:invokeError}=await supabase.functions.invoke('invite-professor',{body:{organizationId,fullName,email,modality}});
   if(invokeError||data?.error)setError(data?.error||'Não foi possível enviar o convite. Verifique a configuração de e-mail do Supabase.');
   else {setNotice('Convite enviado para '+email+'. O profissional deverá abrir o e-mail e criar a própria senha.');await load();}
+  setBusy(false);
+ }
+ async function inviteOwner(){
+  setBusy(true);setError('');setNotice('');
+  const {data,error:invokeError}=await supabase.functions.invoke('invite-owner',{body:{fullName:ownerName,email:ownerEmail}});
+  if(invokeError||data?.error)setError(data?.error||'Não foi possível cadastrar a proprietária.');
+  else {setNotice(data?.message||'Acesso de proprietária criado. Confira o e-mail para definir a senha.');}
   setBusy(false);
  }
  async function createSetupLink(professor:Professor){
@@ -50,6 +58,7 @@ export default function Team({supabase,organizationId,userId,onBack}:Props) {
  return <main className="team-shell">
   <header className="team-header"><button className="team-back" onClick={onBack}>← Voltar</button><p className="eyebrow">GESTÃO DO CT</p><h1>Equipe e modalidades</h1><p>Convide cada profissional e vincule os alunos à modalidade correta.</p></header>
   {error&&<div className="team-alert error">{error}</div>}{notice&&<div className="team-alert success">{notice}</div>}
+  <section className="team-card"><span className="team-kicker">ACESSO ADMINISTRATIVO</span><h2>Proprietária</h2><p>Cadastre uma segunda proprietária com acesso completo a todos os módulos e configurações do CT.</p><article className="team-professor"><label>Nome completo<input value={ownerName} onChange={e=>setOwnerName(e.target.value)}/></label><label>E-mail<input type="email" value={ownerEmail} onChange={e=>setOwnerEmail(e.target.value)}/></label><button className="team-primary" disabled={busy||!ownerName.trim()||!ownerEmail.trim()} onClick={()=>void inviteOwner()}>{busy?'Processando…':'Cadastrar Fernanda como proprietária'}</button></article></section>
   <section className="team-card"><span className="team-kicker">ACESSOS INDIVIDUAIS</span><h2>Professores</h2><p>Os convites são enviados por e-mail. Cada profissional define a própria senha.</p>
    <div className="team-professor-grid">
     <article className="team-professor"><span className="team-modality">🏋️ MUSCULAÇÃO</span><label>Nome completo<input value={thiagoName} onChange={e=>setThiagoName(e.target.value)}/></label><label>E-mail<input type="email" value={thiagoEmail} onChange={e=>setThiagoEmail(e.target.value)}/></label><button className="team-primary" disabled={busy||!thiagoName.trim()||!thiagoEmail.trim()||professors.some(p=>p.active&&p.modality==='musculacao')} onClick={()=>void invite(thiagoName,thiagoEmail,'musculacao')}>{professors.some(p=>p.active&&p.modality==='musculacao')?'Professor já cadastrado':busy?'Enviando…':'Enviar convite ao Thiago'}</button></article>
