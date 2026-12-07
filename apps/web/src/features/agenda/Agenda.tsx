@@ -3,7 +3,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import './agenda.css';
 type Modality = 'pilates' | 'musculacao';
 type Student = { id: string; full_name: string; status: string; modality: 'pilates'|'musculacao'|'ambos'|null };
-type Schedule = { id: string; student_id: string; weekday: number; starts_at: string; modality: Modality|null };\ntype AttendanceStatus = 'present'|'absent'|'justified';\ntype AttendanceRecord = { recurring_schedule_id: string; student_id: string; status: AttendanceStatus };
+type Schedule = { id: string; student_id: string; weekday: number; starts_at: string; modality: Modality|null };
+type AttendanceStatus = 'present'|'absent'|'justified';
 type Props = { supabase: SupabaseClient; organizationId: string; userId: string; students: Student[]; userRole: string; professorModality: Modality|null; onBack: () => void };
 const weekdays = [{id:1,label:'Segunda-feira'},{id:2,label:'Terça-feira'},{id:3,label:'Quarta-feira'},{id:4,label:'Quinta-feira'},{id:5,label:'Sexta-feira'}];
 const times = ['06:00','07:00','08:00','09:00','10:00','15:00','16:00','17:00','18:00','19:00','20:00'];
@@ -22,7 +23,11 @@ export default function Agenda({supabase,organizationId,userId,students,userRole
  const activeModality=forcedModality||scheduleModality;
  const [week,setWeek]=useState(dateKey(mondayOf(today)));
  const [schedules,setSchedules]=useState<Schedule[]>([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[conflict,setConflict]=useState('');
- const [slot,setSlot]=useState<{weekday:number;time:string}|null>(null),[studentId,setStudentId]=useState(''),[days,setDays]=useState<number[]>([]),[search,setSearch]=useState(''),[expandedDay,setExpandedDay]=useState<number|null>(null);\n const [attendanceSlot,setAttendanceSlot]=useState<{date:string;time:string;weekday:number;modality:Modality;schedules:Schedule[]}|null>(null);\n const [attendance,setAttendance]=useState<Record<string,AttendanceStatus>>({});\n const [attendanceBusy,setAttendanceBusy]=useState(false);\n const [attendanceError,setAttendanceError]=useState('');
+ const [slot,setSlot]=useState<{weekday:number;time:string}|null>(null),[studentId,setStudentId]=useState(''),[days,setDays]=useState<number[]>([]),[search,setSearch]=useState(''),[expandedDay,setExpandedDay]=useState<number|null>(null);
+ const [attendanceSlot,setAttendanceSlot]=useState<{date:string;time:string;weekday:number;modality:Modality;schedules:Schedule[]}|null>(null);
+ const [attendance,setAttendance]=useState<Record<string,AttendanceStatus>>({});
+ const [attendanceBusy,setAttendanceBusy]=useState(false);
+ const [attendanceError,setAttendanceError]=useState('');
  const activeStudents=useMemo(()=>students.filter(s=>s.status==='active'&&(s.modality===scheduleModality||s.modality==='ambos')).sort((a,b)=>a.full_name.localeCompare(b.full_name,'pt-BR')),[students,scheduleModality]);
  const filteredStudents=useMemo(()=>activeStudents.filter(s=>s.full_name.toLowerCase().includes(search.toLowerCase())),[activeStudents,search]);
  async function loadSchedules(){setLoading(true);setError('');const {data,error:loadError}=await supabase.from('recurring_student_schedules').select('id, student_id, weekday, starts_at, modality').eq('organization_id',organizationId).order('weekday').order('starts_at');if(loadError)setError('Não foi possível carregar os horários. Verifique sua conexão e tente novamente.');else setSchedules((data||[]) as Schedule[]);setLoading(false);}
