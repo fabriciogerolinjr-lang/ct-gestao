@@ -25,6 +25,7 @@ export default function App() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [firstAccess, setFirstAccess] = useState(false);
+  const [passwordRecovery, setPasswordRecovery] = useState(false);
   const [membership, setMembership] = useState<Membership | null>(null);
   const [professorId, setProfessorId] = useState('');
   const [professorModality, setProfessorModality] = useState<'pilates'|'musculacao'|null>(null);
@@ -36,7 +37,7 @@ export default function App() {
   useEffect(() => {
     if (!supabase) { setChecking(false); return; }
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); setChecking(false); });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    const { data: listener } = supabase.auth.onAuthStateChange((event, next) => { setSession(next); if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true); });
     return () => listener.subscription.unsubscribe();
   }, []);
 
@@ -116,7 +117,7 @@ export default function App() {
     setBusy(true); setError('');
     const { error: updateError } = await supabase.auth.updateUser({ password: newTeacherPassword, data: { must_set_password: false } });
     if (updateError) setError('Não foi possível definir sua senha. Tente novamente.');
-    else { setNewTeacherPassword(''); setConfirmTeacherPassword(''); setNotice('Senha criada. Bem-vindo ao CT Gestão!'); }
+    else { setNewTeacherPassword(''); setConfirmTeacherPassword(''); setPasswordRecovery(false); setNotice('Senha criada. Bem-vindo ao CT Gestão!'); }
     setBusy(false);
   }
 
@@ -141,7 +142,7 @@ export default function App() {
     <button type="button" className="text-button" onClick={()=>{setFirstAccess(!firstAccess);setPassword('');setConfirmPassword('');setError('');setNotice('');}} disabled={busy}>{firstAccess ? 'Voltar para entrar' : 'Primeiro acesso do proprietário'}</button>
   </form><p className="security-note">Acesso restrito. O primeiro cadastro está limitado ao e-mail autorizado do proprietário.</p></section></main>;
 
-  if (mustSetTeacherPassword) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Crie sua senha de acesso</h1><p className="muted">Este é seu acesso individual ao CT Gestão. Escolha uma senha pessoal para continuar.</p><form onSubmit={setTeacherPassword}><label>Nova senha<input type="password" autoComplete="new-password" minLength={8} value={newTeacherPassword} onChange={e=>setNewTeacherPassword(e.target.value)} required placeholder="Mínimo de 8 caracteres"/></label><label>Confirme a nova senha<input type="password" autoComplete="new-password" minLength={8} value={confirmTeacherPassword} onChange={e=>setConfirmTeacherPassword(e.target.value)} required placeholder="Digite novamente"/></label>{error&&<div className="alert error">{error}</div>}<button className="primary full" disabled={busy}>{busy?"Salvando…":"Definir minha senha"}</button></form></section></main>;
+  if (mustSetTeacherPassword || passwordRecovery) return <main className="setup-screen"><section className="login-card"><Brand/><h1>{passwordRecovery ? 'Defina sua nova senha' : 'Crie sua senha de acesso'}</h1><p className="muted">{passwordRecovery ? 'Escolha uma nova senha para voltar a acessar o CT Gestão.' : 'Este é seu acesso individual ao CT Gestão. Escolha uma senha pessoal para continuar.'}</p><form onSubmit={setTeacherPassword}><label>Nova senha<input type="password" autoComplete="new-password" minLength={8} value={newTeacherPassword} onChange={e=>setNewTeacherPassword(e.target.value)} required placeholder="Mínimo de 8 caracteres"/></label><label>Confirme a nova senha<input type="password" autoComplete="new-password" minLength={8} value={confirmTeacherPassword} onChange={e=>setConfirmTeacherPassword(e.target.value)} required placeholder="Digite novamente"/></label>{error&&<div className="alert error">{error}</div>}<button className="primary full" disabled={busy}>{busy?"Salvando…":"Definir minha senha"}</button></form></section></main>;
 
   if (!membership) return <main className="setup-screen"><section className="login-card"><Brand/><h1>Acesso ainda não vinculado</h1><p>Sua conta foi autenticada, mas ainda não possui um vínculo ativo com a organização CT Personal e Pilates. O acesso precisa ser associado ao perfil correto antes de abrir os dados.</p>{error && <div className="alert error">{error}</div>}<button className="secondary full" onClick={()=>void loadWorkspace()} disabled={refreshing}>{refreshing?'Verificando…':'Verificar novamente'}</button><button className="text-button" onClick={signOut}>Sair</button></section></main>;
 
