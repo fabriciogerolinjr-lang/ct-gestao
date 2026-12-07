@@ -37,7 +37,7 @@ export default function Students({supabase,organizationId,students,canManage,can
   if(!editing&&!scheduleSlots.length){setError('Inclua pelo menos um dia e horário para o aluno.');return;}
   if(userRole==='professor'&&scheduleSlots.some(slot=>slot.modality!==professorModality)){setError('Seu perfil só pode cadastrar horários da modalidade vinculada a você.');return;}
   setBusy(true);setError('');setOk('');
-  const payload={full_name:name.trim(),phone:phone.trim()||null,email:email.trim()||null,birth_date:birth||null,modality,notes:notes.trim()||null,status};
+  const payload={full_name:name.trim(),phone:phone.trim()||null,email:email.trim()||null,birth_date:birth||null,modality,notes:notes.trim()||null,status,assigned_professor_id:!editing&&userRole==='professor'?professorId:null};
   let saveStage='salvar os dados do aluno';
   try{
    const result=editing
