@@ -103,7 +103,7 @@ export default function App() {
   async function resetPassword() {
     if (!supabase || !email.trim()) { setError('Digite seu e-mail para receber o link de redefinição.'); return; }
     setBusy(true); setError(''); setNotice('');
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim());
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: 'https://fabriciogerolinjr-lang.github.io/ct-gestao/' });
     if (resetError) setError('Não foi possível solicitar a redefinição da senha. Verifique o e-mail e tente novamente.');
     else setNotice('Se o e-mail estiver cadastrado, você receberá as instruções para redefinir a senha.');
     setBusy(false);
