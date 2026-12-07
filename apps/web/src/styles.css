@@ -422,3 +422,45 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .app-shell .module-card strong{font-size:14px}
   .app-shell .module-card small{font-size:12px}
 }
+
+/* Redesign premium do painel inicial — CT Gestão */
+.app-shell:not(.module-shell){--home-navy:#082744;position:relative;isolation:isolate;min-height:100svh;overflow:hidden;max-width:none;padding:0 max(18px,calc((100vw - 1120px)/2)) 52px;background:radial-gradient(ellipse at 100% 0%,#c9eafa 0%,transparent 30%),linear-gradient(180deg,#edf5fb 0%,#f8fbfe 46%,#edf5fa 100%)}
+.app-shell:not(.module-shell)::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:270px;background:linear-gradient(125deg,#071f38 0%,#0b3c65 58%,#087dcc 115%);border-radius:0 0 34px 34px}
+.app-shell:not(.module-shell)::after{content:"";position:absolute;z-index:-1;right:4%;top:70px;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 24px #ffffff09,0 0 0 52px #ffffff07;pointer-events:none}
+.app-shell:not(.module-shell) .topbar{position:relative;z-index:2;margin:0 -18px;padding:18px max(18px,calc((100vw - 1120px)/2)) 20px;border:0;border-bottom:1px solid #ffffff22;background:transparent}
+.app-shell:not(.module-shell) .brand.compact img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 3px 8px #001a30aa)}
+.app-shell:not(.module-shell) .account{color:#d7eafa}
+.app-shell:not(.module-shell) .account .text-button{color:#fff;background:#ffffff16;border:1px solid #ffffff35;border-radius:10px;padding:8px 13px}
+.app-shell:not(.module-shell) .welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:160px;margin:14px 0 22px;padding:25px 28px;border:1px solid #ffffff2a;border-radius:23px;background:linear-gradient(135deg,#ffffff16,#ffffff08);box-shadow:0 16px 36px #031a2d35;backdrop-filter:blur(10px)}
+.app-shell:not(.module-shell) .welcome-copy{max-width:650px}
+.app-shell:not(.module-shell) .welcome .eyebrow{color:#8edaff;font-size:10px;letter-spacing:.2em}
+.app-shell:not(.module-shell) .welcome h1{margin:8px 0 9px;color:#fff;font-size:clamp(27px,4vw,38px);line-height:1.08;letter-spacing:-.045em}
+.app-shell:not(.module-shell) .welcome h1 span{color:#83d6ff}
+.app-shell:not(.module-shell) .welcome p:last-child{max-width:480px;color:#d4e8f7;font-size:13px;line-height:1.55}
+.app-shell:not(.module-shell) .role-chip{flex-shrink:0;color:#fff;background:#ffffff16;border:1px solid #ffffff35}
+.app-shell:not(.module-shell) .workspace-card{position:relative;z-index:1;min-height:84px;margin:0 0 25px;padding:17px 21px;color:#123653;background:#fff;border:1px solid #d7e8f3;border-radius:17px;box-shadow:0 10px 26px #0b315014}
+.app-shell:not(.module-shell) .workspace-card .muted{color:#7c91a5}
+.app-shell:not(.module-shell) .workspace-card h2{color:#0b2b4b;font-size:20px}
+.app-shell:not(.module-shell) .icon-button{background:#e8f5fc;color:#087dcc;border:1px solid #d2eaf7}
+.app-shell:not(.module-shell) .home-overview{margin:0 0 32px}
+.app-shell:not(.module-shell) .overview-heading{align-items:end;margin-bottom:15px}
+.app-shell:not(.module-shell) .overview-heading .eyebrow,.app-shell:not(.module-shell) .modules-heading .eyebrow{color:#398bb9;font-size:10px;font-weight:900;letter-spacing:.19em}
+.app-shell:not(.module-shell) .section-title{color:#0b2b4b;font-size:clamp(22px,3vw,28px);font-weight:850;letter-spacing:-.045em}
+.app-shell:not(.module-shell) .overview-heading>span{color:#8499ac;font-size:11px}
+.app-shell:not(.module-shell) .overview-grid{gap:14px}
+.app-shell:not(.module-shell) .overview-card{min-height:104px;padding:18px 17px;gap:13px;background:linear-gradient(145deg,#fff,#f8fcff);border:1px solid #d9e8f2;border-radius:18px;box-shadow:0 8px 22px #0b31500b}
+.app-shell:not(.module-shell) .overview-icon{width:46px;height:46px;flex-basis:46px;border-radius:15px;background:linear-gradient(145deg,#e7f7ff,#d9effb);color:#087dcc}
+.app-shell:not(.module-shell) .overview-card strong{font-size:27px;color:#0b2b4b}
+.app-shell:not(.module-shell) .overview-card small{font-size:11px;color:#71879c;line-height:1.35}
+.app-shell:not(.module-shell) .modules-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 15px}
+.app-shell:not(.module-shell) .modules-heading>span{color:#91a5b7;font-size:9px;letter-spacing:.18em;font-weight:900}
+.app-shell:not(.module-shell) .module-grid{gap:15px}
+.app-shell:not(.module-shell) .module-card{min-height:158px;padding:19px;border:1px solid #d8e8f2;border-radius:19px;background:linear-gradient(150deg,#fff,#f9fcff);box-shadow:0 8px 22px #0b31500b;gap:9px}
+.app-shell:not(.module-shell) .module-card:not(.disabled):active{transform:scale(.985)}
+.app-shell:not(.module-shell) .module-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;color:#087dcc;background:linear-gradient(145deg,#e8f8ff,#d9effb)}
+.app-shell:not(.module-shell) .module-card strong{color:#123653;font-size:16px;font-weight:850;letter-spacing:-.025em}
+.app-shell:not(.module-shell) .module-card small{color:#71879b;font-size:12px;line-height:1.5}
+.app-shell:not(.module-shell) .module-arrow{top:17px;right:18px;color:#1688c4;font-size:27px}
+.app-shell:not(.module-shell) .module-card.disabled{background:#f6f9fc;border-style:dashed;box-shadow:none}
+.app-shell:not(.module-shell) .footer-note{position:relative;z-index:1;color:#8da1b3}
+@media(max-width:600px){.app-shell:not(.module-shell){padding:0 14px 42px}.app-shell:not(.module-shell)::before{height:300px;border-radius:0 0 27px 27px}.app-shell:not(.module-shell)::after{top:68px;right:-55px;width:190px;height:190px}.app-shell:not(.module-shell) .topbar{margin:0 -14px;padding:13px 16px 15px}.app-shell:not(.module-shell) .brand.compact img{width:42px;height:42px}.app-shell:not(.module-shell) .welcome{display:block;min-height:0;margin:13px 0 18px;padding:19px 18px;border-radius:18px}.app-shell:not(.module-shell) .welcome h1{font-size:27px}.app-shell:not(.module-shell) .welcome p:last-child{font-size:12px;margin-bottom:14px}.app-shell:not(.module-shell) .role-chip{display:inline-flex;padding:7px 11px}.app-shell:not(.module-shell) .workspace-card{min-height:76px;margin-bottom:22px;padding:14px 16px}.app-shell:not(.module-shell) .workspace-card h2{font-size:18px}.app-shell:not(.module-shell) .overview-heading{align-items:flex-start;flex-direction:column;gap:4px}.app-shell:not(.module-shell) .overview-grid{gap:8px}.app-shell:not(.module-shell) .overview-card{min-height:94px;padding:11px 8px;gap:7px;border-radius:14px}.app-shell:not(.module-shell) .overview-icon{width:32px;height:32px;flex-basis:32px;border-radius:11px;font-size:17px}.app-shell:not(.module-shell) .overview-card strong{font-size:22px}.app-shell:not(.module-shell) .overview-card small{font-size:10px}.app-shell:not(.module-shell) .modules-heading{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:13px}.app-shell:not(.module-shell) .module-grid{gap:10px}.app-shell:not(.module-shell) .module-card{min-height:145px;padding:14px;border-radius:16px;gap:8px}.app-shell:not(.module-shell) .module-icon{width:42px;height:42px;border-radius:13px;font-size:21px}.app-shell:not(.module-shell) .module-card strong{font-size:14px}.app-shell:not(.module-shell) .module-card small{font-size:11px}.app-shell:not(.module-shell) .module-arrow{top:14px;right:13px;font-size:24px}}
