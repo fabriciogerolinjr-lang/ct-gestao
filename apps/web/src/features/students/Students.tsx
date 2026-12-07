@@ -38,6 +38,7 @@ export default function Students({supabase,organizationId,students,canManage,can
   if(userRole==='professor'&&scheduleSlots.some(slot=>slot.modality!==professorModality)){setError('Seu perfil só pode cadastrar horários da modalidade vinculada a você.');return;}
   setBusy(true);setError('');setOk('');
   const payload={full_name:name.trim(),phone:phone.trim()||null,email:email.trim()||null,birth_date:birth||null,modality,notes:notes.trim()||null,status};
+  let saveStage='salvar os dados do aluno';
   try{
    const result=editing
     ?await supabase.from('students').update(payload).eq('id',editing.id).eq('organization_id',organizationId).select('*').single()
@@ -47,15 +48,20 @@ export default function Students({supabase,organizationId,students,canManage,can
    if(!editing){
     const rows=scheduleSlots.map(slot=>({organization_id:organizationId,student_id:savedStudent.id,weekday:slot.weekday,starts_at:slot.starts_at,modality:slot.modality,created_by:userId}));
     if(userRole==='professor'&&professorId&&professorModality){
+     saveStage='vincular o aluno ao professor';
      const assignment=await supabase.from('student_professor_assignments').insert({organization_id:organizationId,student_id:savedStudent.id,professor_id:professorId,modality:professorModality,created_by:userId});
      if(assignment.error)throw assignment.error;
     }
-    if(rows.length){const schedules=await supabase.from('recurring_student_schedules').insert(rows);if(schedules.error)throw schedules.error;}
+    if(rows.length){saveStage='gravar os horários semanais';const schedules=await supabase.from('recurring_student_schedules').insert(rows);if(schedules.error)throw schedules.error;}
    }
    await onRefresh();setOk(editing?'Cadastro atualizado.':'Aluno cadastrado com os horários enviados à agenda.');
    if(editing){setSelected({...editing,...payload});edit();setMode('detail');}
    else{edit();await openStudent(savedStudent);}
-  }catch(err){setError('Não foi possível concluir o cadastro com os horários. '+(err instanceof Error?err.message:''));}
+  }catch(err){
+   const dbError=err as {message?:string;code?:string;details?:string;hint?:string};
+   const technical=[dbError?.message,dbError?.details,dbError?.hint,dbError?.code?'Código: '+dbError.code:''].filter(Boolean).join(' · ');
+   setError('Falha ao '+saveStage+'. '+(technical||'O servidor não informou o motivo. Atualize a tela e confira se o aluno chegou a ser criado.'));
+  }
   finally{setBusy(false);}
  }
  async function deactivate(s:Student){if(!window.confirm('Inativar '+s.full_name+'? O histórico será preservado.'))return;setBusy(true);const r=await supabase.from('students').update({status:'inactive'}).eq('id',s.id).eq('organization_id',organizationId);if(r.error)setError('Não foi possível inativar o aluno. Verifique sua conexão e tente novamente.');else{setOk('Aluno inativado.');await onRefresh();}setBusy(false);}
