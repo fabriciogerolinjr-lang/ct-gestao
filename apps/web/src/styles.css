@@ -257,3 +257,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .st-training-schedule--musculacao{background:#f0f5fb;border-color:#9db5ce}
 .module-shell .module-account .text-button{background:#e8f4fb;color:#1268a6}
 @media(max-width:600px){.agenda-header,.team-header{padding:15px;border-radius:16px}.agenda-header h1,.team-header h1{font-size:26px}.agenda-header h1:before,.team-header h1:before{width:34px;height:34px;font-size:19px;margin-right:8px}}
+
+/* CT Gestão — padrão clean e esportivo com marca d'água discreta */
+.module-shell{position:relative;isolation:isolate;min-height:calc(100vh - 24px);padding-bottom:100px;background:#f4f8fb}
+.module-shell::after{content:"";position:absolute;z-index:0;right:22px;bottom:18px;width:68px;height:68px;background:url("../ct-logo-icone.svg") center/contain no-repeat;opacity:.11;pointer-events:none;filter:grayscale(1)}
+.module-shell>*{position:relative;z-index:1}
+.module-topbar{padding:10px 0 14px;margin-bottom:18px;border-bottom:1px solid #dce8f1}
+.module-account{color:#71869a;font-size:11px}
+.module-account .text-button{background:#e7f3fa;color:#1268a6;border:1px solid #d6eaf5;border-radius:9px;font-weight:800}
+.agenda-shell,.team-shell,.attendance-dashboard,.ct-students{background:transparent!important;color:#173653}
+.agenda-header,.team-header,.attendance-head{padding:18px 20px;margin-bottom:18px;border:1px solid #dce9f2;border-radius:17px;background:#fff;box-shadow:0 5px 18px #0b31500a}
+.agenda-header h1,.team-header h1,.attendance-head h1{color:#0b2b4b;font-size:clamp(24px,3vw,30px);letter-spacing:-.035em}
+.agenda-subtitle,.team-header p,.attendance-subtitle{color:#71869a}
+.agenda-day,.agenda-week-picker,.agenda-mini-calendar,.agenda-modality-tabs,.team-card,.team-professor,.attendance-controls,.attendance-progress,.attendance-time-card,.attendance-professor-card,.attendance-empty,.st-card{border-color:#dce8f1;box-shadow:0 5px 18px #0b31500a}
+.agenda-day,.team-card,.st-card,.attendance-time-card{border-radius:15px}
+.agenda-day h2,.attendance-time-card>header{color:#164c78}
+.agenda-summary>div,.attendance-summary article{border-color:#dce8f1;border-radius:13px;box-shadow:0 4px 14px #0b315008}
+.agenda-summary strong,.attendance-summary strong{color:#087dcc}
+.agenda-save,.team-primary,.st-primary{background:linear-gradient(135deg,#087dcc,#075c9f);box-shadow:0 3px 0 #064875,0 7px 14px #087dcc20}
+.agenda-back,.team-back,.attendance-controls>button,.st-light{background:#eaf5fb;color:#145f94;border:1px solid #d5eaf5}
+.st-hero-watermark{display:none!important}
+.st-hero{border-radius:17px;box-shadow:0 10px 24px #0b315018}
+.st-card h2,.team-card h2{color:#0b2b4b}
+.st-card label,.team-professor label,.team-student label{color:#38536c}
+.st-card input,.st-card select,.st-card textarea,.team-professor input,.team-student select,.agenda-field>input,.agenda-field select,.attendance-controls input{border-color:#d8e5ee;border-radius:10px}
+@media(max-width:600px){.module-shell{padding-bottom:88px}.module-shell::after{right:13px;bottom:12px;width:54px;height:54px;opacity:.10}.module-topbar{margin-bottom:13px}.agenda-header,.team-header,.attendance-head{padding:15px;border-radius:14px}}
