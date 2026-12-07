@@ -40,7 +40,17 @@ export default function AttendanceDashboard({supabase,organizationId,students,on
   setUpdated(new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
   setLoading(false);
  }
- useEffect(()=>{void load();},[date,organizationId]);
+ useEffect(()=>{
+  let active=true;
+  (async()=>{
+   const {data:latest}=await supabase.from('attendance_records').select('session_date')
+    .eq('organization_id',organizationId).order('session_date',{ascending:false}).limit(1).maybeSingle();
+   if(!active)return;
+   if(latest?.session_date && latest.session_date>date){setDate(latest.session_date);return;}
+   void load();
+  })();
+  return()=>{active=false;};
+ },[date,organizationId]);
  const visible=schedules.filter(s=>modality==='all'||s.modality===modality);
  const summary=useMemo(()=>visible.reduce((acc,s)=>{const status=records[s.id];acc.total++;if(status==='present')acc.present++;else if(status==='absent')acc.absent++;else if(status==='justified')acc.justified++;else acc.pending++;return acc;},{total:0,present:0,absent:0,justified:0,pending:0}),[visible,records]);
  const groups=useMemo(()=>{const map=new Map<string,Schedule[]>();visible.forEach(s=>{const key=fmtTime(s.starts_at);map.set(key,[...(map.get(key)||[]),s]);});return [...map.entries()];},[visible]);
