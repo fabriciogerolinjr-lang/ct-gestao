@@ -79,3 +79,11 @@
 .st-training-schedule--musculacao .st-schedule-selected>span{background:#173f6d;color:#fff}
 .st-schedule-selected button{border:0;background:transparent;color:inherit;font-size:16px;line-height:1;cursor:pointer}
 .st-schedule-selected>small{color:#74869b;font-size:11px}
+
+/* Filtros de modalidade na lista do proprietário */
+.st-category-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 18px}
+.st-category-filters button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:54px;padding:10px 12px;border:1px solid #d9e5f2;border-radius:13px;background:linear-gradient(180deg,#fbfdff,#f2f7fd);color:#294663;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.st-category-filters button b{display:grid;place-items:center;min-width:27px;height:27px;padding:0 7px;border-radius:9px;background:#e2edf9;color:#155ca7;font-size:12px}
+.st-category-filters button.is-active{border-color:#2477cf;background:linear-gradient(145deg,#eaf4ff,#dcecff);color:#125da9;box-shadow:0 0 0 2px #2375d81a}
+.st-category-filters button.is-active b{background:#1768bd;color:#fff}
+@media(max-width:650px){.st-category-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st-category-filters button{min-height:50px;padding:9px 10px;font-size:12px}}
