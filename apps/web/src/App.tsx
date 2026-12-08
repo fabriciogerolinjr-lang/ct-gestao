@@ -156,7 +156,7 @@ export default function App() {
 
   if (page === 'attendance') return moduleHeader(<AttendanceDashboard supabase={supabase!} organizationId={membership.organization_id} students={students} onBack={()=>setPage('home')}/>);
 
-  if (page === 'assessments') return moduleHeader(<StudentAssessments supabase={supabase!} organizationId={membership.organization_id} professorId={professorId} userId={session.user.id} students={students} onBack={()=>setPage('home')}/>);
+  if (page === 'assessments') return moduleHeader(<StudentAssessments supabase={supabase!} organizationId={membership.organization_id} professorId={professorId} userRole={membership.role} userId={session.user.id} students={students} onBack={()=>setPage('home')}/>);
 
   return <main className="app-shell"><header className="topbar"><Brand compact/><div className="account"><span>{session.user.email}</span><button className="text-button" onClick={signOut}>Sair</button></div></header><section className="welcome"><div className="welcome-copy"><p className="eyebrow">PAINEL DE GESTÃO</p><h1>Seu CT. Sua equipe. <span>Em movimento.</span></h1><p>Organização e cuidado em cada etapa da jornada dos alunos.</p></div><div className="role-chip"><span className="role-dot"/> {roleName}</div></section>
     <section className="workspace-card"><div><span className="muted">Organização</span><h2>{orgName}</h2><p className="muted">Área segura conectada ao Supabase</p></div><button className="icon-button" onClick={()=>void loadWorkspace()} disabled={refreshing} aria-label="Atualizar"><span className={refreshing?'spin':''}>↻</span></button></section>
