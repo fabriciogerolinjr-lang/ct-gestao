@@ -35,6 +35,7 @@ export default function Students({supabase,organizationId,students,canManage,can
   e.preventDefault();
   if(!name.trim()){setError('Informe o nome completo.');return;}
   if(!modality){setError('Selecione a modalidade do aluno.');return;}
+  if(userRole==='professor'&&!phone.trim()&&!email.trim()){setError('Para evitar cadastros duplicados, informe o telefone ou e-mail do aluno.');return;}
   if(userRole==='professor'&&(!professorId||!professorModality)){setError('Seu perfil de professor ainda não está vinculado a uma modalidade. Peça ao administrador para revisar sua equipe.');return;}
   if(!editing&&!scheduleSlots.length){setError('Inclua pelo menos um dia e horário para o aluno.');return;}
   if(userRole==='professor'&&scheduleSlots.some(slot=>slot.modality!==professorModality)){setError('Seu perfil só pode cadastrar horários da modalidade vinculada a você.');return;}
@@ -42,19 +43,30 @@ export default function Students({supabase,organizationId,students,canManage,can
   const payload={full_name:name.trim(),phone:phone.trim()||null,email:email.trim()||null,birth_date:birth||null,modality,notes:notes.trim()||null,status,assigned_professor_id:!editing&&userRole==='professor'?professorId:null};
   let saveStage='salvar os dados do aluno';
   try{
-   const result=editing
-    ?await supabase.from('students').update(payload).eq('id',editing.id).eq('organization_id',organizationId).select('*').single()
-    :await supabase.from('students').insert({...payload,organization_id:organizationId}).select('*').single();
-   if(result.error)throw result.error;
-   const savedStudent=result.data as Student;
-   if(!editing){
-    const rows=scheduleSlots.map(slot=>({organization_id:organizationId,student_id:savedStudent.id,weekday:slot.weekday,starts_at:slot.starts_at,modality:slot.modality,created_by:userId}));
-    if(userRole==='professor'&&professorId&&professorModality){
-     saveStage='vincular o aluno ao professor';
-     const assignment=await supabase.from('student_professor_assignments').insert({organization_id:organizationId,student_id:savedStudent.id,professor_id:professorId,modality:professorModality,created_by:userId});
-     if(assignment.error)throw assignment.error;
+   let savedStudent:Student;
+   if(!editing&&userRole==='professor'){
+    saveStage='localizar ou vincular o cadastro existente e registrar os horários';
+    const linked=await supabase.rpc('register_student_for_professor',{
+     p_organization_id:organizationId,
+     p_full_name:name.trim(),
+     p_phone:phone.trim()||null,
+     p_email:email.trim()||null,
+     p_birth_date:birth||null,
+     p_notes:notes.trim()||null,
+     p_schedule_slots:scheduleSlots.map(slot=>({modality:slot.modality,weekday:slot.weekday,starts_at:slot.starts_at}))
+    });
+    if(linked.error)throw linked.error;
+    savedStudent=linked.data as Student;
+   }else{
+    const result=editing
+     ?await supabase.from('students').update(payload).eq('id',editing.id).eq('organization_id',organizationId).select('*').single()
+     :await supabase.from('students').insert({...payload,organization_id:organizationId}).select('*').single();
+    if(result.error)throw result.error;
+    savedStudent=result.data as Student;
+    if(!editing){
+     const rows=scheduleSlots.map(slot=>({organization_id:organizationId,student_id:savedStudent.id,weekday:slot.weekday,starts_at:slot.starts_at,modality:slot.modality,created_by:userId}));
+     if(rows.length){saveStage='gravar os horários semanais';const schedules=await supabase.from('recurring_student_schedules').insert(rows);if(schedules.error)throw schedules.error;}
     }
-    if(rows.length){saveStage='gravar os horários semanais';const schedules=await supabase.from('recurring_student_schedules').insert(rows);if(schedules.error)throw schedules.error;}
    }
    await onRefresh();setOk(editing?'Cadastro atualizado.':'Aluno cadastrado com os horários enviados à agenda.');
    if(editing){setSelected({...editing,...payload});edit();setMode('detail');}
